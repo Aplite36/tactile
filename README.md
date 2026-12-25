@@ -66,6 +66,6 @@ Add a version to use another one, such as `./dev run 26.3` or `./dev run 1.21.1-
 ## Licence and credits
 
 Tactile is under the [Mozilla Public License 2.0](LICENSE). The software inside it is listed in [THIRD-PARTY.txt](THIRD-PARTY.txt).
-What it knows about the controller comes from [SDL](https://github.com/libsdl-org/SDL), checked on a real one. Most of the code was written with an AI assistant.
+What it knows about the controller comes from [SDL](https://github.com/libsdl-org/SDL), checked on a real one. Most of the code, and the drawing of the controller, were made with an AI assistant.
 
 Tactile isn't made or endorsed by Valve, Mojang or Microsoft.
