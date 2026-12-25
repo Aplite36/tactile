@@ -52,7 +52,7 @@ tasks.named<ProcessResources>("processGametestResources") {
         "old_runner" to if (old) ", \"io.github.aplite36.tactile.fabric.test.old.FabricRunner\"" else "",
         "old_mixins" to if (mixins) "\"tactile-gametest.mixins.json\"" else "",
         "test_mixins" to (if (old) listOf("CreateWorldScreenInvoker", "MinecraftMixin", "IntegratedServerMixin", "DedicatedServerMixin", "InputConstantsMixin",
-            "WindowMixin", "OptionsMixin", "ServerMainMixin", "ServerDataMixin") + (if (neoforge) listOf("ServerStopMixin") else emptyList()) else listOf("NetworkSynchronizerMixin")).joinToString { "\"$it\"" },
+            "WindowMixin", "OptionsMixin", "ServerMainMixin", "ServerDataMixin") + (if (neoforge) listOf("ServerStopMixin") else emptyList()) else listOf("NetworkSynchronizerMixin", "ServerChunksMixin")).joinToString { "\"$it\"" },
         "test_api" to if (old) "" else ", \"fabric-client-gametest-api-v1\": \"*\"",
         "neoforge_tests" to if (neoforge) ", \"io.github.aplite36.tactile.fabric.test.neoforge.NeoForgeGameTest\"" else "",
     )

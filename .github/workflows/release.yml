@@ -65,6 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
+      fail-fast: false # one run shows every version that has a problem
       matrix:
         target: ${{ fromJSON(needs.targets.outputs.targets) }}
     steps:
