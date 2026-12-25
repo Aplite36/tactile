@@ -15,12 +15,13 @@ It isn't out yet. It's coming to Modrinth and CurseForge.
 - **Feel nearby sounds.** Doors, mobs and arrows, on the side they come from, for players who can't hear them.
 - **Your own controls.** Give any button any action, including keys from other mods, and keep several profiles.
 
-| | |
+| Inventories | On-screen keyboard |
 |---|---|
 | ![Spreading a stack in the inventory](docs/images/inventory.jpg) | ![Typing in chat](docs/images/keyboard.jpg) |
-| Inventories | On-screen keyboard |
-| ![The Controls page](docs/images/controls.jpg) | ![The haptics settings](docs/images/haptics.jpg) |
+
 | Your own controls | Haptics |
+|---|---|
+| ![The Controls page](docs/images/controls.jpg) | ![The haptics settings](docs/images/haptics.jpg) |
 
 ## Install
 
