@@ -34,7 +34,7 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
         }
 
         Component title() {
-            return Component.translatable("tactile.section." + name().toLowerCase(Locale.ROOT));
+            return Component.translatable("tactile_controller.section." + name().toLowerCase(Locale.ROOT));
         }
     }
 
@@ -60,7 +60,7 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
     }
 
     public SettingsScreen(Screen parent, Section section) {
-        super(Component.translatable("tactile.settings.title"));
+        super(Component.translatable("tactile_controller.settings.title"));
         this.parent = parent;
         this.section = section;
     }
@@ -282,7 +282,7 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
             case EFFECTS -> addEffects(l, c);
             case CONTROLLER -> {
                 l.card(new ControllerCard(l.rowWidth(), CARD_H, true));
-                l.row(new Rows.Link(t("tactile.controller.test_haptics"), t("tactile.option.preview.note"), TactileClient::previewHaptics));
+                l.row(new Rows.Link(t("tactile_controller.controller.test_haptics"), t("tactile_controller.option.preview.note"), TactileClient::previewHaptics));
                 l.row(SettingWidgets.toggle("release_when_down", c.grip.releaseWhenSetDown, v -> c.grip.releaseWhenSetDown = v).def(D.grip.releaseWhenSetDown));
                 l.row(SettingWidgets.toggle("pause_when_down", c.grip.pauseWhenSetDown, v -> c.grip.pauseWhenSetDown = v).def(D.grip.pauseWhenSetDown));
             }
@@ -295,57 +295,57 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
         switch (section) {
             case BUTTONS -> {
                 l.card(new ControllerCard(l.rowWidth(), CARD_H, true));
-                l.note(t("tactile.note.controls"));
+                l.note(t("tactile_controller.note.controls"));
             }
             case STICKS -> {
                 l.row(SettingWidgets.lookSpeed(c.camera));
                 l.row(SettingWidgets.toggle("invert_y", c.camera.invertY, v -> c.camera.invertY = v).def(D.camera.invertY));
                 l.row(SettingWidgets.sprintMode(c.movement));
                 l.row(SettingWidgets.sneakMode(c.movement));
-                l.row(door(Page.TRACKPAD, "trackpad", () -> t(c.trackpads.trackball ? "tactile.on" : "tactile.off")));
+                l.row(door(Page.TRACKPAD, "trackpad", () -> t(c.trackpads.trackball ? "tactile_controller.on" : "tactile_controller.off")));
                 advancedDoor(l, c);
             }
             case GYRO -> {
                 TactileConfig.Gyro g = c.gyro;
-                l.warning(t("tactile.note.gyro_experimental"));
-                l.note(t("tactile.note.gyro"));
+                l.warning(t("tactile_controller.note.gyro_experimental"));
+                l.note(t("tactile_controller.note.gyro"));
                 l.row(SettingWidgets.gyro(c));
                 l.row(SettingWidgets.gyroMode(c));
-                l.row(new Rows.Info(t("tactile.option.gyro_now"), TactileClient::gyroStatus));
-                l.header(t("tactile.settings.gyro_speed"));
+                l.row(new Rows.Info(t("tactile_controller.option.gyro_now"), TactileClient::gyroStatus));
+                l.header(t("tactile_controller.settings.gyro_speed"));
                 l.row(SettingWidgets.slider("gyro_sensitivity", 0.5, 6, 0.1, g.sensitivity, v -> g.sensitivity = v,
                         v -> String.format(Locale.ROOT, "%.1f×", v)).def(D.gyro.sensitivity));
                 l.row(SettingWidgets.slider("gyro_vertical", 0.3, 1.5, 0.05, g.verticalRatio, v -> g.verticalRatio = v,
                         SettingWidgets::percent).def(D.gyro.verticalRatio));
                 l.row(SettingWidgets.toggle("gyro_invert", g.invertPitch, v -> g.invertPitch = v).def(D.gyro.invertPitch));
-                l.header(t("tactile.settings.gyro_fine"));
+                l.header(t("tactile_controller.settings.gyro_fine"));
                 l.row(SettingWidgets.slider("gyro_smoothing", 0, 12, 0.5, g.smoothing, v -> g.smoothing = v,
-                        v -> v == 0 ? t("tactile.off").getString() : String.format(Locale.ROOT, "%.1f°/s", v)).def(D.gyro.smoothing));
+                        v -> v == 0 ? t("tactile_controller.off").getString() : String.format(Locale.ROOT, "%.1f°/s", v)).def(D.gyro.smoothing));
                 l.row(SettingWidgets.toggle("gyro_player_space", g.playerSpace, v -> g.playerSpace = v).def(D.gyro.playerSpace));
                 l.row(SettingWidgets.toggle("gyro_auto_calibrate", g.autoCalibrate, v -> g.autoCalibrate = v).def(D.gyro.autoCalibrate));
-                l.row(new Rows.Link(t("tactile.option.gyro_calibrate"), t("tactile.option.gyro_calibrate.note"),
+                l.row(new Rows.Link(t("tactile_controller.option.gyro_calibrate"), t("tactile_controller.option.gyro_calibrate.note"),
                         TactileClient::calibrateGyro));
-                l.note(t("tactile.note.gyro_buttons"));
+                l.note(t("tactile_controller.note.gyro_buttons"));
                 TactileConfig.Camera cam = c.camera;
-                l.header(t("tactile.settings.flick_stick"));
+                l.header(t("tactile_controller.settings.flick_stick"));
                 l.row(SettingWidgets.toggle("flick_stick", cam.flickStick, v -> cam.flickStick = v).def(D.camera.flickStick));
                 l.row(SettingWidgets.slider("flick_time", 0, 300, 10, cam.flickMs,
                         v -> cam.flickMs = Math.round(v), v -> String.format(Locale.ROOT, "%.0f ms", v)).def(D.camera.flickMs));
-                l.note(t("tactile.note.flick_stick"));
+                l.note(t("tactile_controller.note.flick_stick"));
             }
             case TRACKPADS -> {
                 TactileConfig.Trackpads pads = c.trackpads;
-                l.header(t("tactile.settings.radial"));
+                l.header(t("tactile_controller.settings.radial"));
                 for (int i = 0; i < pads.radial.size(); i++) {
                     int slot = i;
-                    Component name = t("tactile.radial.slice." + i);
+                    Component name = t("tactile_controller.radial.slice." + i);
                     l.row(new Rows.Pick(name, pads.radial.get(i), Actions.BUILTINS, Actions::name,
                             v -> pads.radial.set(slot, v),
                             () -> minecraft.gui.setScreen(new ActionPickerScreen(this,
-                                    Component.translatable("tactile.picker.for", t("tactile.settings.radial"), name),
+                                    Component.translatable("tactile_controller.picker.for", t("tactile_controller.settings.radial"), name),
                                     pads.radial.get(slot), v -> pads.radial.set(slot, v))), null));
                 }
-                l.note(t("tactile.note.radial"));
+                l.note(t("tactile_controller.note.radial"));
             }
             case HAPTICS -> {
                 List<Rows.Row> needHaptics = new ArrayList<>();
@@ -353,14 +353,14 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
                 needHaptics.add(SettingWidgets.hapticStrength(c));
                 needHaptics.add(SettingWidgets.nearbySounds(c));
                 List<String> groups = SettingWidgets.effectGroups();
-                Rows.Row effects = door(Page.EFFECTS, "effects", () -> Component.translatable("tactile.settings.effects_on",
+                Rows.Row effects = door(Page.EFFECTS, "effects", () -> Component.translatable("tactile_controller.settings.effects_on",
                         c.haptics.off ? 0 : groups.stream().filter(n -> c.haptics.group(n).on).count(), groups.size()));
                 effects.active = !c.haptics.off;
                 needHaptics.add(effects);
                 needHaptics.forEach(l::row);
                 advancedDoor(l, c);
                 if (TactileClient.connectionType() == io.github.aplite36.tactile.core.device.ConnectionType.BLUETOOTH) {
-                    l.note(t("tactile.note.bluetooth_haptics"));
+                    l.note(t("tactile_controller.note.bluetooth_haptics"));
                 }
             }
             case MENUS -> {
@@ -376,10 +376,10 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
             case SETUP -> {
                 l.row(door(Page.CONTROLLER, "controller", SettingsScreen::controllerSummary));
                 l.row(door(Page.PROFILES, "profiles", () -> Component.literal(TactileClient.config().profile)));
-                l.row(SettingWidgets.help("first_run", new Rows.Link(t("tactile.settings.first_run"), t("tactile.settings.first_run.note"),
+                l.row(SettingWidgets.help("first_run", new Rows.Link(t("tactile_controller.settings.first_run"), t("tactile_controller.settings.first_run.note"),
                         () -> minecraft.gui.setScreen(new FirstRunScreen(this)))));
-                resetRow = SettingWidgets.help("reset_all", Rows.Link.live(t("tactile.settings.reset_all"),
-                        () -> t(confirmReset ? "tactile.settings.reset_all.confirm" : "tactile.settings.reset_all.note"), () -> {
+                resetRow = SettingWidgets.help("reset_all", Rows.Link.live(t("tactile_controller.settings.reset_all"),
+                        () -> t(confirmReset ? "tactile_controller.settings.reset_all.confirm" : "tactile_controller.settings.reset_all.note"), () -> {
                     confirmReset = !confirmReset;
                     if (confirmReset) return;
                     TactileConfig fresh = new TactileConfig();
@@ -387,19 +387,19 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
                     fresh.firstRunDone = true;
                     fresh.profile = TactileClient.config().profile;
                     TactileClient.useProfile(fresh);
-                    TactileClient.notify(t("tactile.settings.reset_all.done"), Component.literal(fresh.profile));
+                    TactileClient.notify(t("tactile_controller.settings.reset_all.done"), Component.literal(fresh.profile));
                 }));
                 l.row(resetRow);
-                l.row(SettingWidgets.help("report_issue", new Rows.Link(t("tactile.settings.report_issue"), t("tactile.settings.report_issue.note"),
+                l.row(SettingWidgets.help("report_issue", new Rows.Link(t("tactile_controller.settings.report_issue"), t("tactile_controller.settings.report_issue.note"),
                         () -> net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow(this, TactileClient.ISSUES_URL))));
-                l.credit(Component.translatable("tactile.credit.line", TactileClient.version()));
+                l.credit(Component.translatable("tactile_controller.credit.line", TactileClient.version()));
             }
         }
     }
 
     /** A row that opens a deeper page. */
     private Rows.Row door(Page to, String key, java.util.function.Supplier<Component> note) {
-        Rows.Row row = SettingWidgets.help(key, Rows.Link.live(t("tactile.page." + key), note, () -> openPage(to)));
+        Rows.Row row = SettingWidgets.help(key, Rows.Link.live(t("tactile_controller.page." + key), note, () -> openPage(to)));
         doors.put(to, row);
         return row;
     }
@@ -409,7 +409,7 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
         long changed = advanced(c).stream().filter(Rows.Row::changed).count();
         l.gap();
         l.row(door(Page.ADVANCED, "advanced", () -> changed == 0 ? Component.empty()
-                : Component.translatable("tactile.settings.changed", changed)));
+                : Component.translatable("tactile_controller.settings.changed", changed)));
     }
 
     /** "Wireless puck, 82%", or what's wrong. */
@@ -417,7 +417,7 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
         var battery = TactileClient.service().battery();
         Component by = TactileClient.connectionText();
         return TactileClient.connectionType() == null || battery == null ? by
-                : Component.translatable("tactile.settings.controller_summary", by, battery.percent());
+                : Component.translatable("tactile_controller.settings.controller_summary", by, battery.percent());
     }
 
     /** The settings behind a section's Advanced row. */
@@ -443,8 +443,8 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
                             SettingWidgets::percent).def(D.trackpads.lightPress),
                     SettingWidgets.toggle("slot_ticks", c.haptics.slotTicks, v -> c.haptics.slotTicks = v).def(D.haptics.slotTicks),
                     SettingWidgets.toggle("startup_jingle", c.haptics.startupJingle, v -> c.haptics.startupJingle = v).def(D.haptics.startupJingle),
-                    SettingWidgets.help("connected_by", new Rows.Info(t("tactile.option.connected_by"), TactileClient::connectionText)),
-                    SettingWidgets.help("grip_format", new Rows.Info(t("tactile.option.grip_format"), TactileClient::gripFormatText)));
+                    SettingWidgets.help("connected_by", new Rows.Info(t("tactile_controller.option.connected_by"), TactileClient::connectionText)),
+                    SettingWidgets.help("grip_format", new Rows.Info(t("tactile_controller.option.grip_format"), TactileClient::gripFormatText)));
             case MENUS -> List.of(
                     SettingWidgets.toggle("trackpad_invert", c.menus.trackpadInvertY, v -> c.menus.trackpadInvertY = v).def(D.menus.trackpadInvertY),
                     SettingWidgets.toggle("stick_pointer", c.menus.stickPointer, v -> c.menus.stickPointer = v).def(D.menus.stickPointer),
@@ -459,7 +459,7 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
         Rows.Slider speed = SettingWidgets.slider("trackball_speed", 0.2, 3, 0.1, pads.trackballSpeed,
                 v -> pads.trackballSpeed = v, SettingWidgets::percent).def(D.trackpads.trackballSpeed);
         Rows.Slider glide = SettingWidgets.slider("trackball_glide", 0, 1, 0.05, pads.trackballGlide, v -> pads.trackballGlide = v,
-                v -> v < 0.001 ? t("tactile.off").getString() : SettingWidgets.percent(v)).def(D.trackpads.trackballGlide);
+                v -> v < 0.001 ? t("tactile_controller.off").getString() : SettingWidgets.percent(v)).def(D.trackpads.trackballGlide);
         l.row(SettingWidgets.toggle("trackball", pads.trackball, v -> {
             pads.trackball = v;
             speed.active = glide.active = v;
@@ -473,15 +473,15 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
     private void addEffects(SectionList l, TactileConfig c) {
         for (String group : SettingWidgets.effectGroups()) {
             String key = slug(group);
-            Component name = Component.translatableWithFallback("tactile.group." + key, group);
+            Component name = Component.translatableWithFallback("tactile_controller.group." + key, group);
             TactileConfig.Haptics.Group g = c.haptics.group(group);
             l.row(SettingWidgets.help("group." + key, new Rows.Choice<>(name, List.of(TactileConfig.Haptics.Level.values()), g.level(),
-                    v -> t("tactile.haptic_level." + v.name().toLowerCase(Locale.ROOT)), v -> {
+                    v -> t("tactile_controller.haptic_level." + v.name().toLowerCase(Locale.ROOT)), v -> {
                 g.set(v);
                 TactileClient.previewGroup(group);
             }).<Rows.Row>def(TactileConfig.Haptics.onByDefault(group) ? TactileConfig.Haptics.Level.NORMAL : TactileConfig.Haptics.Level.OFF)));
         }
-        l.note(t("tactile.note.haptics"));
+        l.note(t("tactile_controller.note.haptics"));
     }
 
     private boolean confirmDelete, confirmReset;
@@ -497,29 +497,29 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
     private void addProfiles(SectionList l, TactileConfig c) {
         var store = TactileClient.profiles();
         java.util.List<String> names = store.names(c);
-        l.note(t("tactile.note.profiles"));
-        l.header(t("tactile.profiles.yours"));
+        l.note(t("tactile_controller.note.profiles"));
+        l.header(t("tactile_controller.profiles.yours"));
         for (String name : names) {
             boolean current = name.equals(c.profile);
-            l.row(new Rows.Link(Component.literal(name), t(current ? "tactile.profiles.active" : "tactile.profiles.use"), () -> {
+            l.row(new Rows.Link(Component.literal(name), t(current ? "tactile_controller.profiles.active" : "tactile_controller.profiles.use"), () -> {
                 if (current) return;
                 TactileClient.useProfile(store.load(TactileClient.config(), name));
                 rebuildInPlace();
             }));
         }
-        l.header(t("tactile.profiles.this_one"));
-        l.row(new Rows.Link(t("tactile.profiles.rename"), null,
+        l.header(t("tactile_controller.profiles.this_one"));
+        l.row(new Rows.Link(t("tactile_controller.profiles.rename"), null,
                 () -> minecraft.gui.setScreen(new RenameProfileScreen(this))));
-        l.row(new Rows.Link(t("tactile.profiles.duplicate"), null, () -> {
+        l.row(new Rows.Link(t("tactile_controller.profiles.duplicate"), null, () -> {
             TactileClient.useProfile(store.duplicate(TactileClient.config()));
             rebuildInPlace();
         }));
-        l.row(new Rows.Link(t("tactile.profiles.new"), null, () -> {
+        l.row(new Rows.Link(t("tactile_controller.profiles.new"), null, () -> {
             TactileClient.useProfile(store.create(TactileClient.config()));
             rebuildInPlace();
         }));
-        Rows.Link delete = Rows.Link.live(t("tactile.profiles.delete"),
-                () -> t(confirmDelete ? "tactile.profiles.delete.confirm" : "tactile.profiles.delete.note"), () -> {
+        Rows.Link delete = Rows.Link.live(t("tactile_controller.profiles.delete"),
+                () -> t(confirmDelete ? "tactile_controller.profiles.delete.confirm" : "tactile_controller.profiles.delete.note"), () -> {
             confirmDelete = !confirmDelete;
             if (confirmDelete) return;
             String gone = TactileClient.config().profile;
@@ -531,18 +531,18 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
         if (names.size() < 2) delete.active = false;
         deleteRow = delete;
         l.row(delete);
-        l.header(t("tactile.profiles.share"));
-        l.row(new Rows.Link(t("tactile.profiles.export"), null, () -> {
+        l.header(t("tactile_controller.profiles.share"));
+        l.row(new Rows.Link(t("tactile_controller.profiles.export"), null, () -> {
             minecraft.keyboardHandler.setClipboard(store.export(TactileClient.config()));
-            TactileClient.notify(t("tactile.profiles.copied"), t("tactile.profiles.copied.detail"));
+            TactileClient.notify(t("tactile_controller.profiles.copied"), t("tactile_controller.profiles.copied.detail"));
         }));
-        l.row(new Rows.Link(t("tactile.profiles.import"), null, () -> {
+        l.row(new Rows.Link(t("tactile_controller.profiles.import"), null, () -> {
             TactileConfig imported = store.importCode(TactileClient.config(), minecraft.keyboardHandler.getClipboard());
             if (imported == null) {
-                if (!TactileClient.saveFailed()) TactileClient.notify(t("tactile.profiles.not_a_code"), t("tactile.profiles.not_a_code.detail"));
+                if (!TactileClient.saveFailed()) TactileClient.notify(t("tactile_controller.profiles.not_a_code"), t("tactile_controller.profiles.not_a_code.detail"));
                 return;
             }
-            TactileClient.notify(t("tactile.profiles.imported"), Component.literal(imported.profile));
+            TactileClient.notify(t("tactile_controller.profiles.imported"), Component.literal(imported.profile));
             rebuildInPlace();
         }));
     }
@@ -569,16 +569,16 @@ public final class SettingsScreen extends Screen implements TabSwitcher, ResetAc
         super.extractBackground(g);
         g.fill(0, 0, width, height, Ui.BACKDROP);
         List<String[]> hints = new ArrayList<>();
-        hints.add(Ui.hint("L1", "R1", t("tactile.hint.section").getString()));
-        hints.add(Ui.hint("A", t("tactile.hint.select").getString()));
-        if (Rows.resettable(this)) hints.add(Ui.hint("X", t("tactile.hint.reset").getString()));
-        hints.add(Ui.hint("B", (page == Page.MAIN ? Ui.wayOut(parent) : t("tactile.hint.back")).getString()));
+        hints.add(Ui.hint("L1", "R1", t("tactile_controller.hint.section").getString()));
+        hints.add(Ui.hint("A", t("tactile_controller.hint.select").getString()));
+        if (Rows.resettable(this)) hints.add(Ui.hint("X", t("tactile_controller.hint.reset").getString()));
+        hints.add(Ui.hint("B", (page == Page.MAIN ? Ui.wayOut(parent) : t("tactile_controller.hint.back")).getString()));
         f.draw(g, font, Component.empty(), f.footerButtonX(66), hints.toArray(String[][]::new));
         // The mod's name over the sidebar, the open section's name over the content.
         int ty = f.y() + (Frame.HEADER - 8) / 2;
         if (sidebarW > 40) g.text(font, Ui.fit(font, title.getString(), sidebarW - 14), f.x() + 10, ty, Ui.TEXT_DIM, false);
-        Component here = page == Page.MAIN ? section.title() : Component.translatable("tactile.settings.page_title", section.title(),
-                t("tactile.page." + page.name().toLowerCase(Locale.ROOT)));
+        Component here = page == Page.MAIN ? section.title() : Component.translatable("tactile_controller.settings.page_title", section.title(),
+                t("tactile_controller.page." + page.name().toLowerCase(Locale.ROOT)));
         g.text(font, Ui.fit(font, here.getString(), f.w() - sidebarW - 18), f.x() + sidebarW + 9, ty, Ui.TEXT, false);
         Ui.vline(g, f.x() + sidebarW, f.top(), f.footer());
         if (helpLines() > 0) list.drawHelp(g);

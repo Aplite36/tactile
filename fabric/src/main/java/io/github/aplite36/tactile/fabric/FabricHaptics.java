@@ -130,10 +130,10 @@ public final class FabricHaptics {
         mixing = GripMixer.Config.fromMixing(lib.mixing);
     }
 
-    /** The built-in effects, or config/tactile/effects.json instead if there is one. */
+    /** The built-in effects, or config/tactile_controller/effects.json instead if there is one. */
     static GripLibrary load() {
         GripLibrary lib = null;
-        Path own = TactileClient.loader().configDir().resolve("tactile").resolve("effects.json");
+        Path own = TactileClient.loader().configDir().resolve("tactile_controller").resolve("effects.json");
         if (Files.isRegularFile(own)) {
             try (Reader r = Files.newBufferedReader(own, StandardCharsets.UTF_8)) {
                 lib = GSON.fromJson(r, GripLibrary.class);
@@ -143,7 +143,7 @@ public final class FabricHaptics {
             }
         }
         if (lib == null) {
-            try (InputStream in = FabricHaptics.class.getResourceAsStream("/assets/tactile/haptics/effects.json")) {
+            try (InputStream in = FabricHaptics.class.getResourceAsStream("/assets/tactile_controller/haptics/effects.json")) {
                 if (in != null) {
                     try (Reader r = new InputStreamReader(in, StandardCharsets.UTF_8)) {
                         lib = GSON.fromJson(r, GripLibrary.class);

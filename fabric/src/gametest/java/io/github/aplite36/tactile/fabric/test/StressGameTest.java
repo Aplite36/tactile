@@ -499,7 +499,7 @@ public final class StressGameTest implements FabricClientGameTest {
     }
 
     private static Path profiles() {
-        return TactileClient.loader().configDir().resolve("tactile").resolve("profiles");
+        return TactileClient.loader().configDir().resolve("tactile_controller").resolve("profiles");
     }
 
     static ControllerState rest() {
@@ -814,7 +814,7 @@ public final class StressGameTest implements FabricClientGameTest {
         TactileConfig live = TactileClient.config();
         try {
             String now = GSON.toJson(live);
-            Path file = TactileClient.loader().configDir().resolve("tactile.json");
+            Path file = TactileClient.loader().configDir().resolve("tactile_controller.json");
             TactileConfig saved = GSON.fromJson(Files.readString(file), TactileConfig.class);
             if (!JsonParser.parseString(now).equals(JsonParser.parseString(GSON.toJson(saved)))) {
                 return "settings not saved: in use " + now + " saved " + GSON.toJson(saved);

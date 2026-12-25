@@ -8,15 +8,15 @@ modId = "${id}"
 version = "${version}"
 displayName = "${name}"
 authors = "Aplite36"
-logoFile = "assets/tactile/icon.png"
+logoFile = "assets/tactile_controller/icon.png"
 displayURL = "https://github.com/Aplite36/tactile"
 description = "Full support for the 2026 Steam Controller: sticks, trackpads, back buttons, grip sense and haptics."
 
 [[mixins]]
-config = "tactile.mixins.json"
+config = "tactile_controller.mixins.json"
 
 [[mixins]]
-config = "tactile-neoforge.mixins.json"
+config = "tactile_controller-neoforge.mixins.json"
 
 [[dependencies.${id}]]
 modId = "neoforge"

@@ -28,7 +28,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /** Starts Tactile on NeoForge. A dedicated server never loads this class. */
-@Mod(value = "tactile", dist = Dist.CLIENT)
+@Mod(value = "tactile_controller", dist = Dist.CLIENT)
 public final class NeoForgeStart implements Loader {
     private final ModContainer mod;
     private final IEventBus bus;
@@ -84,7 +84,7 @@ public final class NeoForgeStart implements Loader {
         ResourceManagerReloadListener listener = packs -> action.run();
         //? if >=1.21.9 {
         bus.addListener(net.neoforged.neoforge.client.event.AddClientReloadListenersEvent.class,
-                e -> e.addListener(Identifier.fromNamespaceAndPath("tactile", "haptic_sounds"), listener));
+                e -> e.addListener(Identifier.fromNamespaceAndPath("tactile_controller", "haptic_sounds"), listener));
         //?} else
         /*bus.addListener(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent.class, e -> e.registerReloadListener(listener));*/
     }

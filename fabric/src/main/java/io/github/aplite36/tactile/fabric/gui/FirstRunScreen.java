@@ -16,7 +16,7 @@ public final class FirstRunScreen extends Screen {
     private Frame f;
 
     public FirstRunScreen(Screen parent) {
-        super(Component.translatable("tactile.first_run.title"));
+        super(Component.translatable("tactile_controller.first_run.title"));
         this.parent = parent;
     }
 
@@ -29,7 +29,7 @@ public final class FirstRunScreen extends Screen {
         layoutFrame();
         list = addRenderableWidget(new SectionList(minecraft, f.w() - 2));
         TactileConfig c = TactileClient.config();
-        list.note(Component.translatable("tactile.first_run.intro"));
+        list.note(Component.translatable("tactile_controller.first_run.intro"));
         list.row(SettingWidgets.layout(c));
         list.row(SettingWidgets.backButtons(c));
         Rows.Row nearby = SettingWidgets.nearbySounds(c);
@@ -61,7 +61,7 @@ public final class FirstRunScreen extends Screen {
         super.extractBackground(g);
         g.fill(0, 0, width, height, Ui.BACKDROP);
         f.draw(g, font, title, f.footerButtonX(66),
-                Ui.hint("◀", "▶", Component.translatable("tactile.hint.change").getString()),
+                Ui.hint("◀", "▶", Component.translatable("tactile_controller.hint.change").getString()),
                 Ui.hint("B", CommonComponents.GUI_DONE.getString()));
         list.drawHelp(g);
     }

@@ -10,6 +10,6 @@
   },
   "mixins": [${old_mixins}],
   "depends": {
-    "tactile": "*"${test_api}
+    "tactile_controller": "*"${test_api}
   }
 }

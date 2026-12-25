@@ -18,7 +18,7 @@ public final class RenameProfileScreen extends Screen {
     private @Nullable Component problem;
 
     public RenameProfileScreen(Screen parent) {
-        super(Component.translatable("tactile.profiles.rename"));
+        super(Component.translatable("tactile_controller.profiles.rename"));
         this.parent = parent;
     }
 
@@ -28,7 +28,7 @@ public final class RenameProfileScreen extends Screen {
         // In the middle, or higher where the on-screen keyboard wouldn't fit under the name.
         f = new Frame((width - w) / 2, Math.max(6, Math.min(height / 2 - 55, height - 194)), w, 102);
         String typed = name == null ? TactileClient.config().profile : name.getValue();
-        name = new EditBox(font, f.x() + 14, f.top() + 21, w - 28, 18, Component.translatable("tactile.profiles.name"));
+        name = new EditBox(font, f.x() + 14, f.top() + 21, w - 28, 18, Component.translatable("tactile_controller.profiles.name"));
         name.setMaxLength(io.github.aplite36.tactile.core.config.ProfileCode.MAX_NAME);
         name.setValue(typed);
         name.setResponder(v -> problem = null);
@@ -46,7 +46,7 @@ public final class RenameProfileScreen extends Screen {
 
     void save() {
         String why = TactileClient.profiles().nameProblem(TactileClient.config(), name.getValue());
-        problem = why == null ? null : Component.translatable("tactile.profiles.name." + why);
+        problem = why == null ? null : Component.translatable("tactile_controller.profiles.name." + why);
         if (why == null && TactileClient.profiles().rename(TactileClient.config(), name.getValue())) {
             TactileClient.saveConfig();
             onClose();
@@ -72,9 +72,9 @@ public final class RenameProfileScreen extends Screen {
         super.extractBackground(g);
         g.fill(0, 0, width, height, Ui.BACKDROP);
         f.draw(g, font, title, f.footerButtonX(66, 66),
-                Ui.hint("A", Component.translatable("tactile.hint.select").getString()),
+                Ui.hint("A", Component.translatable("tactile_controller.hint.select").getString()),
                 Ui.hint("B", Ui.wayOut(parent).getString()));
-        g.text(font, problem == null ? Component.translatable("tactile.profiles.name") : problem, f.x() + 14, f.top() + 9,
+        g.text(font, problem == null ? Component.translatable("tactile_controller.profiles.name") : problem, f.x() + 14, f.top() + 9,
                 problem == null ? Ui.TEXT_DIM : Ui.ERROR, false);
     }
 

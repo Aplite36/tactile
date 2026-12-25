@@ -22,7 +22,7 @@ public final class QuickMenuScreen extends Screen implements TabSwitcher, ResetA
     private int paneW;
 
     public QuickMenuScreen(Screen parent) {
-        super(Component.translatable("tactile.quick_menu.title"));
+        super(Component.translatable("tactile_controller.quick_menu.title"));
         this.parent = parent;
     }
 
@@ -46,9 +46,9 @@ public final class QuickMenuScreen extends Screen implements TabSwitcher, ResetA
         addRenderableWidget(card); // inactive, so focus and clicks skip it
 
         SectionList list = addRenderableWidget(new SectionList(minecraft, f.w() - paneW - 1));
-        list.row(new Rows.Link(Component.translatable("tactile.quick_menu.buttons"), null,
+        list.row(new Rows.Link(Component.translatable("tactile_controller.quick_menu.buttons"), null,
                 () -> minecraft.gui.setScreen(new TactileControlsScreen(parent))));
-        list.row(new Rows.Link(Component.translatable("tactile.quick_menu.settings"), null,
+        list.row(new Rows.Link(Component.translatable("tactile_controller.quick_menu.settings"), null,
                 () -> minecraft.gui.setScreen(new SettingsScreen(parent))));
         list.gap();
         if (Parked.on) list.row(SettingWidgets.gyro(c));
@@ -84,9 +84,9 @@ public final class QuickMenuScreen extends Screen implements TabSwitcher, ResetA
         // Keep the game visible round the frame: just dim it a little.
         g.fill(0, 0, width, height, 0x60000000);
         List<String[]> hints = new ArrayList<>();
-        if (profiles) hints.add(Ui.hint("L1", "R1", Component.translatable("tactile.hint.profile").getString()));
-        hints.add(Ui.hint("A", Component.translatable("tactile.hint.select").getString()));
-        if (Rows.resettable(this)) hints.add(Ui.hint("X", Component.translatable("tactile.hint.reset").getString()));
+        if (profiles) hints.add(Ui.hint("L1", "R1", Component.translatable("tactile_controller.hint.profile").getString()));
+        hints.add(Ui.hint("A", Component.translatable("tactile_controller.hint.select").getString()));
+        if (Rows.resettable(this)) hints.add(Ui.hint("X", Component.translatable("tactile_controller.hint.reset").getString()));
         hints.add(Ui.hint("Steam", "B", Ui.wayOut(parent).getString()));
         f.draw(g, font, title, f.footerButtonX(closeW), hints.toArray(String[][]::new));
         g.fill(f.x() + 1, f.top(), f.x() + paneW, f.footer(), Ui.BOX);

@@ -55,6 +55,6 @@ final class ControllerCursor {
         int x = (int) Math.round(mc.mouseHandler.getScaledXPos(mc.getWindow()));
         int y = (int) Math.round(mc.mouseHandler.getScaledYPos(mc.getWindow()));
         g.nextStratum();
-        g.blitSprite(GuiPipeline.TEXTURED, net.minecraft.resources.Identifier.fromNamespaceAndPath("tactile", pressed ? "pointer/pointer_pressed" : "pointer/pointer"), x - 4, y - 4, 9, 9);
+        g.blitSprite(GuiPipeline.TEXTURED, net.minecraft.resources.Identifier.fromNamespaceAndPath("tactile_controller", pressed ? "pointer/pointer_pressed" : "pointer/pointer"), x - 4, y - 4, 9, 9);
     }
 }

@@ -11,7 +11,7 @@ displayName = "Tactile in-game tests"
 config = "tactile-gametest.mixins.json"
 
 [[dependencies.tactile_gametest]]
-modId = "tactile"
+modId = "tactile_controller"
 type = "required"
 versionRange = "[0,)"
 ordering = "AFTER"

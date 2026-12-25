@@ -78,7 +78,7 @@ public final class ButtonHints {
     }
 
     private static Component t(String key) {
-        return Component.translatable("tactile.hints." + key);
+        return Component.translatable("tactile_controller.hints." + key);
     }
 
     /** For tests: the hints a screen shows now, like "a Select". A button with no label is just its name. */

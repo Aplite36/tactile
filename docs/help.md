@@ -178,7 +178,7 @@ trackpad and click instead.
 - **Everything:** choose "More", then "Reset all settings", and press it a second time. Your saved profiles stay.
 
 If you can't get into the settings, quit Minecraft and open the `config` folder in your Minecraft folder.
-Delete `tactile.json` and the folder `tactile/profiles`. This deletes your saved profiles too.
+Delete `tactile_controller.json` and the folder `tactile_controller/profiles`. This deletes your saved profiles too.
 With only the first one gone, Tactile brings your settings back from the profile you used last.
 It does the same if the file is damaged, and shows a message to tell you.
 

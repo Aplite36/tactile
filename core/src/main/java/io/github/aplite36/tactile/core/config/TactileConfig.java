@@ -24,7 +24,7 @@ public final class TactileConfig {
 
     public int version = CURRENT_VERSION;
 
-    /** The name of the profile these settings belong to. Other profiles live in config/tactile/profiles. */
+    /** The name of the profile these settings belong to. Other profiles live in config/tactile_controller/profiles. */
     public String profile = "Default";
     /** False until the player finishes (or skips) the first-run setup. */
     public boolean firstRunDone = false;

@@ -104,7 +104,7 @@ public final class DeviceGameTest implements FabricClientGameTest {
         boolean there = FabricLoader.getInstance().isModLoaded("modmenu");
         if (!there) {
             check(FabricLoader.getInstance().getEntrypointContainers("modmenu", Object.class).stream()
-                    .anyMatch(e -> e.getProvider().getMetadata().getId().equals("tactile")), "Tactile has a button for Mod Menu, which isn't installed");
+                    .anyMatch(e -> e.getProvider().getMetadata().getId().equals("tactile_controller")), "Tactile has a button for Mod Menu, which isn't installed");
             return;
         }
         //? if >=26.4 {
@@ -113,7 +113,7 @@ public final class DeviceGameTest implements FabricClientGameTest {
         ctx.runOnClient(mc -> {
             for (var w : mc.gui.screen().children()) {
                 if (w instanceof ModListWidget list) {
-                    list.children().stream().filter(e -> e.getMod().getId().equals("tactile")).findFirst().ifPresent(list::setSelected);
+                    list.children().stream().filter(e -> e.getMod().getId().equals("tactile_controller")).findFirst().ifPresent(list::setSelected);
                 }
             }
         });

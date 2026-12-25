@@ -115,8 +115,8 @@ public final class TactileClient {
         loader = with;
         controlify = with.hasMod("controlify");
         io.github.aplite36.tactile.fabric.gui.ButtonHints.itemList = with.hasMod("roughlyenoughitems") || with.hasMod("jei");
-        store = new ConfigStore(loader.configDir().resolve("tactile.json"));
-        profiles = new ProfileStore(loader.configDir().resolve("tactile").resolve("profiles"));
+        store = new ConfigStore(loader.configDir().resolve("tactile_controller.json"));
+        profiles = new ProfileStore(loader.configDir().resolve("tactile_controller").resolve("profiles"));
         config = startingConfig(store, profiles);
         profiles.saveCurrent(config);
 
@@ -201,12 +201,12 @@ public final class TactileClient {
         if (service.status() == ControllerService.Status.CONNECTED) lookForSteam(mc);
         if (saveFailed && mc.gui.overlay() == null) {
             saveFailed = false;
-            toast(Component.translatable("tactile.save_failed"), Component.translatable("tactile.save_failed.detail"));
+            toast(Component.translatable("tactile_controller.save_failed"), Component.translatable("tactile_controller.save_failed.detail"));
         }
         if (settingsRestored && mc.gui.overlay() == null) {
             settingsRestored = false;
             SystemToast.addOrUpdate(mc.gui.toastManager(), RESTORED_TOAST,
-                    Component.translatable("tactile.settings_restored"), Component.translatable("tactile.settings_restored.detail"));
+                    Component.translatable("tactile_controller.settings_restored"), Component.translatable("tactile_controller.settings_restored.detail"));
         }
         showSetupScreens(mc);
         ControllerState s = currentState(mc);
@@ -246,7 +246,7 @@ public final class TactileClient {
             config.controlifyNoticeShown = true;
             saveConfig();
             mc.gui.setScreen(new net.minecraft.client.gui.screens.AlertScreen(() -> mc.gui.setScreen(title),
-                    Component.translatable("tactile.controlify.title"), Component.translatable("tactile.controlify.text")));
+                    Component.translatable("tactile_controller.controlify.title"), Component.translatable("tactile_controller.controlify.text")));
             return;
         }
         if (shownSetupScreen) return;
@@ -332,7 +332,7 @@ public final class TactileClient {
         var list = ((OptionsSubScreenAccessor) screen).tactile$list();
         if (list == null || !listsWithButton.add(list)) return;
         list.addSmall(net.minecraft.client.gui.components.Button.builder(
-                Component.translatable("tactile.controls_button"),
+                Component.translatable("tactile_controller.controls_button"),
                 b -> Minecraft.getInstance().gui.setScreen(new SettingsScreen(screen))).build(), null);
     }
 
@@ -428,11 +428,11 @@ public final class TactileClient {
         if (text == null || !(text.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t)
                 || !controllerInUse(Minecraft.getInstance())) return text;
         return switch (t.getKey()) {
-            case "tutorial.move.title" -> Component.translatable("tactile.tutorial.move");
-            case "tutorial.look.description" -> Component.translatable("tactile.tutorial.look");
-            case "tutorial.bundleInsert.description" -> Component.translatable("tactile.tutorial.bundle", BUNDLE_BUTTON.toUpperCase(java.util.Locale.ROOT));
+            case "tutorial.move.title" -> Component.translatable("tactile_controller.tutorial.move");
+            case "tutorial.look.description" -> Component.translatable("tactile_controller.tutorial.look");
+            case "tutorial.bundleInsert.description" -> Component.translatable("tactile_controller.tutorial.bundle", BUNDLE_BUTTON.toUpperCase(java.util.Locale.ROOT));
             case "gui.recipebook.moreRecipes", "gui.recipebook.moreRecipes.keyboard",
-                 "narration.recipe.usage.more", "narration.recipe.usage.more.keyboard" -> Component.translatable("tactile.recipes.more");
+                 "narration.recipe.usage.more", "narration.recipe.usage.more.keyboard" -> Component.translatable("tactile_controller.recipes.more");
             default -> text;
         };
     }
@@ -657,17 +657,17 @@ public final class TactileClient {
     }
 
     public static Component connectionText(io.github.aplite36.tactile.core.device.ConnectionType type) {
-        return Component.translatable("tactile.connection." + (type == null ? "none" : type.name().toLowerCase(java.util.Locale.ROOT)));
+        return Component.translatable("tactile_controller.connection." + (type == null ? "none" : type.name().toLowerCase(java.util.Locale.ROOT)));
     }
 
     /** For settings: which grip stream format is in use. */
     public static Component gripFormatText() {
         var type = connectionType();
-        if (type == null) return Component.translatable("tactile.grip_format.none");
+        if (type == null) return Component.translatable("tactile_controller.grip_format.none");
         var f = haptics.format();
         if (f == null) return Component.translatable(type == io.github.aplite36.tactile.core.device.ConnectionType.BLUETOOTH
-                ? "tactile.grip_format.pulses" : "tactile.grip_format.none");
-        return Component.translatable("tactile.grip_format." + f.name().toLowerCase(java.util.Locale.ROOT));
+                ? "tactile_controller.grip_format.pulses" : "tactile_controller.grip_format.none");
+        return Component.translatable("tactile_controller.grip_format." + f.name().toLowerCase(java.util.Locale.ROOT));
     }
 
     public static FabricHaptics haptics() {
@@ -704,7 +704,7 @@ public final class TactileClient {
         return profiles;
     }
 
-    /** Makes a profile the one in use: it becomes config/tactile.json and drives everything. */
+    /** Makes a profile the one in use: it becomes config/tactile_controller.json and drives everything. */
     public static void useProfile(TactileConfig c) {
         if (c == null) return;
         setConfig(c);
@@ -784,10 +784,10 @@ public final class TactileClient {
     /** Re-zeroes the gyro; says how it went in a notification. */
     public static void calibrateGyro() {
         if (controller == null) return;
-        notify(Component.translatable("tactile.gyro.calibrating"), Component.translatable("tactile.gyro.calibrating.hint"));
+        notify(Component.translatable("tactile_controller.gyro.calibrating"), Component.translatable("tactile_controller.gyro.calibrating.hint"));
         controller.calibrateGyro(Util.getMillis(), ok -> {
-            notify(Component.translatable(ok ? "tactile.gyro.calibrated" : "tactile.gyro.calibrate_failed"),
-                    Component.translatable(ok ? "tactile.gyro.calibrated.hint" : "tactile.gyro.calibrate_failed.hint"));
+            notify(Component.translatable(ok ? "tactile_controller.gyro.calibrated" : "tactile_controller.gyro.calibrate_failed"),
+                    Component.translatable(ok ? "tactile_controller.gyro.calibrated.hint" : "tactile_controller.gyro.calibrate_failed.hint"));
             saveConfig();
         });
     }
@@ -795,11 +795,11 @@ public final class TactileClient {
     /** What the gyro is doing right now, for the Gyro settings. */
     public static Component gyroStatus() {
         ControllerState s = currentState(Minecraft.getInstance());
-        if (!config.gyro.enabled) return Component.translatable("tactile.gyro.status.off");
-        if (s == null) return Component.translatable("tactile.gyro.status.no_controller");
-        if (controller.gyroCalibrating()) return Component.translatable("tactile.gyro.calibrating");
-        if (controller.gyroActive(s)) return Component.translatable("tactile.gyro.status.aiming");
-        return Component.translatable("tactile.gyro.status.waiting." + config.gyro.mode.name().toLowerCase(java.util.Locale.ROOT));
+        if (!config.gyro.enabled) return Component.translatable("tactile_controller.gyro.status.off");
+        if (s == null) return Component.translatable("tactile_controller.gyro.status.no_controller");
+        if (controller.gyroCalibrating()) return Component.translatable("tactile_controller.gyro.calibrating");
+        if (controller.gyroActive(s)) return Component.translatable("tactile_controller.gyro.status.aiming");
+        return Component.translatable("tactile_controller.gyro.status.waiting." + config.gyro.mode.name().toLowerCase(java.util.Locale.ROOT));
     }
 
     /** Called every rendered frame: drives the menu cursor when a screen is open, else the camera. */
@@ -996,25 +996,25 @@ public final class TactileClient {
         ControllerService.Status before = shownStatus;
         shownStatus = s;
         switch (s) {
-            case CONNECTED -> toast(Component.translatable("tactile.toast.connected"), status());
+            case CONNECTED -> toast(Component.translatable("tactile_controller.toast.connected"), status());
             case NO_CONTROLLER -> {
                 if (before == ControllerService.Status.CONNECTED) {
-                    toast(Component.translatable("tactile.toast.disconnected"),
-                            Component.translatable("tactile.toast.disconnected.detail"));
+                    toast(Component.translatable("tactile_controller.toast.disconnected"),
+                            Component.translatable("tactile_controller.toast.disconnected.detail"));
                 }
             }
             case NEEDS_PERMISSION -> {
-                toast(Component.translatable("tactile.toast.permission"),
-                        Component.translatable("tactile.toast.permission.detail"));
+                toast(Component.translatable("tactile_controller.toast.permission"),
+                        Component.translatable("tactile_controller.toast.permission.detail"));
                 // Off the title screen there's no permission screen, so ask macOS directly.
                 if (!askedPermission && !(mc.gui.screen() instanceof TitleScreen)) {
                     askedPermission = true;
                     MacInputMonitoring.request();
                 }
             }
-            case BLOCKED -> toast(Component.translatable("tactile.toast.permission"),
-                    Component.translatable("tactile.toast.blocked.detail"));
-            case HID_UNAVAILABLE -> toast(Component.translatable("tactile.toast.unavailable"),
+            case BLOCKED -> toast(Component.translatable("tactile_controller.toast.permission"),
+                    Component.translatable("tactile_controller.toast.blocked.detail"));
+            case HID_UNAVAILABLE -> toast(Component.translatable("tactile_controller.toast.unavailable"),
                     Component.literal(String.valueOf(service.lastError())));
             default -> {
             }
@@ -1033,7 +1033,7 @@ public final class TactileClient {
             steamNoticeShown = steamCheck.join();
             steamCheck = null;
             if (steamNoticeShown) SystemToast.addOrUpdate(mc.gui.toastManager(), STEAM_TOAST,
-                    Component.translatable("tactile.toast.steam"), Component.translatable("tactile.toast.steam.detail"));
+                    Component.translatable("tactile_controller.toast.steam"), Component.translatable("tactile_controller.toast.steam.detail"));
         }
     }
 
@@ -1047,11 +1047,11 @@ public final class TactileClient {
 
     private static Component status() {
         ControllerService.Connection c = service.connection();
-        if (c == null) return Component.translatable("tactile.toast.not_connected");
+        if (c == null) return Component.translatable("tactile_controller.toast.not_connected");
         var battery = service.battery();
         return battery == null
                 ? connectionText(c.type())
-                : Component.translatable("tactile.settings.controller_summary", connectionText(c.type()), battery.percent());
+                : Component.translatable("tactile_controller.settings.controller_summary", connectionText(c.type()), battery.percent());
     }
 
     /** A short notice in the corner, e.g. "Copied". */

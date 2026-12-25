@@ -420,25 +420,25 @@ public final class ChatKeyboard {
 
     /** What Menu and the blue key both do. */
     private String finishLabel() {
-        return Component.translatable(screen instanceof ChatScreen ? "tactile.keyboard.send" : "tactile.keyboard.done").getString();
+        return Component.translatable(screen instanceof ChatScreen ? "tactile_controller.keyboard.send" : "tactile_controller.keyboard.done").getString();
     }
 
     private static String str(String key) {
-        return Component.translatable("tactile.keyboard.hint." + key).getString();
+        return Component.translatable("tactile_controller.keyboard.hint." + key).getString();
     }
 
     private String label(OnScreenKeyboard.Key k) {
         return switch (k.kind()) {
             case CHAR -> keys.typed(k);
-            case SPACE -> Component.translatable("tactile.keyboard.space").getString();
-            case SHIFT -> Component.translatable(keys.capsLock() ? "tactile.keyboard.caps" : "tactile.keyboard.shift").getString();
-            case BACKSPACE -> Component.translatable("tactile.keyboard.delete").getString();
-            case NEW_LINE -> Component.translatable("tactile.keyboard.new_line").getString();
+            case SPACE -> Component.translatable("tactile_controller.keyboard.space").getString();
+            case SHIFT -> Component.translatable(keys.capsLock() ? "tactile_controller.keyboard.caps" : "tactile_controller.keyboard.shift").getString();
+            case BACKSPACE -> Component.translatable("tactile_controller.keyboard.delete").getString();
+            case NEW_LINE -> Component.translatable("tactile_controller.keyboard.new_line").getString();
             case SEND -> finishLabel();
             case UP -> "▲";
             case DOWN -> "▼";
-            case COMPLETE -> Component.translatable("tactile.keyboard.complete").getString();
-            case PREVIOUS -> Component.translatable("tactile.keyboard.previous").getString();
+            case COMPLETE -> Component.translatable("tactile_controller.keyboard.complete").getString();
+            case PREVIOUS -> Component.translatable("tactile_controller.keyboard.previous").getString();
             case LAYER -> "?123"; // lit while the symbols are up
         };
     }

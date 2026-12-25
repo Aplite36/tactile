@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * config/tactile.json. Read at start and again whenever the file changes, so numbers can be
+ * config/tactile_controller.json. Read at start and again whenever the file changes, so numbers can be
  * tuned in a text editor while playing.
  */
 public final class ConfigStore {

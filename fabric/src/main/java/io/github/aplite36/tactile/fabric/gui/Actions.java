@@ -44,10 +44,10 @@ final class Actions {
             String key = Action.keyName(id);
             KeyMapping k = KeyMapping.get(key);
             return k != null ? Component.translatable(key)
-                    : Component.translatable("tactile.action.missing_key", key);
+                    : Component.translatable("tactile_controller.action.missing_key", key);
         }
         Action a = Action.builtin(id);
-        return Component.translatable("tactile.action." + (a == null ? "none" : a.name().toLowerCase(Locale.ROOT)));
+        return Component.translatable("tactile_controller.action." + (a == null ? "none" : a.name().toLowerCase(Locale.ROOT)));
     }
 
     /** Every key binding a button can press, Minecraft's and mods', grouped by category in the game's order. */

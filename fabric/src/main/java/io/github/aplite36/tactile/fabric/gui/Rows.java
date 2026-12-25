@@ -205,7 +205,7 @@ final class Rows {
 
         @Override
         Component valueText() {
-            return Component.translatable(value ? "tactile.on" : "tactile.off");
+            return Component.translatable(value ? "tactile_controller.on" : "tactile_controller.off");
         }
 
         @Override

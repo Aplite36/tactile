@@ -17,7 +17,7 @@ import java.util.Map;
 
 /**
  * Tactile's drawing of the controller, front and back: where each part is, for hit-testing and for
- * placing the lit overlays. Read from {@code tactile/diagram/controller.txt}. Each part's click area is the solid
+ * placing the lit overlays. Read from {@code tactile_controller/diagram/controller.txt}. Each part's click area is the solid
  * part of its lit overlay, so clicks match the drawing. Units are art units.
  */
 public final class ControllerDiagram {
@@ -123,8 +123,8 @@ public final class ControllerDiagram {
     }
 
     private static void load(List<Part> parts, double[] cap) {
-        try (InputStream in = ControllerDiagram.class.getResourceAsStream("/tactile/diagram/controller.txt")) {
-            if (in == null) throw new IllegalStateException("tactile/diagram/controller.txt is missing");
+        try (InputStream in = ControllerDiagram.class.getResourceAsStream("/tactile_controller/diagram/controller.txt")) {
+            if (in == null) throw new IllegalStateException("tactile_controller/diagram/controller.txt is missing");
             BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
             String line;
             while ((line = r.readLine()) != null) {

@@ -25,7 +25,7 @@ public final class ActionPickerScreen extends Screen implements TabSwitcher {
     private final List<Rows.Row> firsts = new ArrayList<>();
 
     public ActionPickerScreen(Screen parent, Component forWhat, String current, Consumer<String> onPick) {
-        super(Component.translatable("tactile.picker.title", forWhat));
+        super(Component.translatable("tactile_controller.picker.title", forWhat));
         this.parent = parent;
         this.current = current;
         this.onPick = onPick;
@@ -38,7 +38,7 @@ public final class ActionPickerScreen extends Screen implements TabSwitcher {
         firsts.clear();
         Rows.Row focus = null;
 
-        list.header(Component.translatable("tactile.picker.tactile"));
+        list.header(Component.translatable("tactile_controller.picker.tactile"));
         boolean first = true;
         for (String id : Actions.BUILTINS) {
             Rows.Row row = add(id, null);
@@ -103,8 +103,8 @@ public final class ActionPickerScreen extends Screen implements TabSwitcher {
         super.extractBackground(g);
         g.fill(0, 0, width, height, Ui.BACKDROP);
         f.draw(g, font, title, f.footerButtonX(66),
-                Ui.hint("L1", "R1", Component.translatable("tactile.hint.category").getString()),
-                Ui.hint("A", Component.translatable("tactile.controls.choose").getString()),
+                Ui.hint("L1", "R1", Component.translatable("tactile_controller.hint.category").getString()),
+                Ui.hint("A", Component.translatable("tactile_controller.controls.choose").getString()),
                 Ui.hint("B", Ui.wayOut(parent).getString()));
     }
 

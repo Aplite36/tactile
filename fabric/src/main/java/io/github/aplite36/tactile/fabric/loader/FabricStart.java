@@ -38,7 +38,7 @@ public final class FabricStart implements ClientModInitializer, Loader {
 
     @Override
     public String modVersion() {
-        return FabricLoader.getInstance().getModContainer("tactile")
+        return FabricLoader.getInstance().getModContainer("tactile_controller")
                 .map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("");
     }
 
@@ -64,7 +64,7 @@ public final class FabricStart implements ClientModInitializer, Loader {
 
     @Override
     public void onPacksReload(Runnable action) {
-        Identifier id = Identifier.fromNamespaceAndPath("tactile", "haptic_sounds");
+        Identifier id = Identifier.fromNamespaceAndPath("tactile_controller", "haptic_sounds");
         ResourceManagerReloadListener listener = packs -> action.run();
         //? if >=26.1 {
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(id, listener);
@@ -98,9 +98,9 @@ public final class FabricStart implements ClientModInitializer, Loader {
     @Override
     public void onHudDraw(Consumer<GuiGraphicsExtractor> action) {
         //? if >=26.4 {
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("tactile", "button_hints"), action::accept);
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("tactile_controller", "button_hints"), action::accept);
         //?} elif >=1.21.9 {
-        /*HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("tactile", "button_hints"), (g, delta) -> action.accept(g));
+        /*HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("tactile_controller", "button_hints"), (g, delta) -> action.accept(g));
         *///?} else {
         /*net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((g, delta) -> action.accept(g));
         *///?}

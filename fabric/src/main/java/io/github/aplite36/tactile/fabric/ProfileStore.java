@@ -19,8 +19,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * Profiles: whole sets of settings saved as config/tactile/profiles/&lt;name&gt;.json. The one in
- * use is also config/tactile.json, which stays the live file you can edit while playing.
+ * Profiles: whole sets of settings saved as config/tactile_controller/profiles/&lt;name&gt;.json. The one in
+ * use is also config/tactile_controller.json, which stays the live file you can edit while playing.
  * Switching saves the current profile's file, then loads the other one.
  */
 public final class ProfileStore {

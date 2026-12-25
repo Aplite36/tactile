@@ -30,7 +30,7 @@ public final class RadialMenuScreen extends Screen {
     private boolean thumbShown;
 
     public RadialMenuScreen() {
-        super(Component.translatable("tactile.radial.title"));
+        super(Component.translatable("tactile_controller.radial.title"));
     }
 
     @Override
@@ -162,7 +162,7 @@ public final class RadialMenuScreen extends Screen {
         int cx = width / 2, cy = height / 2;
         List<String> list = actions();
         // The centre: what lifting now will do.
-        Component centre = highlighted >= 0 ? Actions.name(list.get(highlighted)) : Component.translatable("tactile.radial.close");
+        Component centre = highlighted >= 0 ? Actions.name(list.get(highlighted)) : Component.translatable("tactile_controller.radial.close");
         int cw = Math.max(70, font.width(centre) + 16);
         Ui.rounded(g, cx - cw / 2, cy - 11, cw, 22, Ui.PANEL);
         Ui.roundedOutline(g, cx - cw / 2, cy - 11, cw, 22, Ui.PANEL_EDGE);
@@ -183,7 +183,7 @@ public final class RadialMenuScreen extends Screen {
             int tx = cx + (int) Math.round(thumbX * radiusX() * 0.9), ty = cy - (int) Math.round(thumbY * radiusY() * 0.9);
             Ui.rounded(g, tx - 3, ty - 3, 6, 6, Ui.SELECTED);
         }
-        g.centeredText(font, Component.translatable("tactile.radial.hint"), cx, 8, Ui.TEXT_DIM);
+        g.centeredText(font, Component.translatable("tactile_controller.radial.hint"), cx, 8, Ui.TEXT_DIM);
     }
 
     @Override

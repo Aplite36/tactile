@@ -239,11 +239,11 @@ public final class SettingsGameTest implements FabricClientGameTest {
     }
 
     /** Help that changes with the value, so the page check doesn't see all of it. */
-    private static final java.util.List<String> HELP_VALUES = java.util.List.of("tactile.help.haptic_amount.off",
-            "tactile.help.haptic_amount.light", "tactile.help.haptic_amount.full", "tactile.help.haptic_amount.custom",
-            "tactile.help.custom_buttons", "tactile.help.trackball", "tactile.help.sound_cues", "tactile.help.sprint", "tactile.help.curve", "tactile.help.light_press",
-            "tactile.help.release_when_down", "tactile.help.hud_hints", "tactile.help.pause_when_down",
-            "tactile.help.keyboard_trackpads", "tactile.help.stick_pointer", "tactile.help.connected_by", "tactile.help.click_feel",
-            "tactile.preset.standard.about", "tactile.preset.sneak_on_b.about", "tactile.back_preset.none.about",
-            "tactile.back_preset.jump_and_sneak.about", "tactile.back_preset.hotbar.about");
+    private static final java.util.List<String> HELP_VALUES = java.util.List.of("tactile_controller.help.haptic_amount.off",
+            "tactile_controller.help.haptic_amount.light", "tactile_controller.help.haptic_amount.full", "tactile_controller.help.haptic_amount.custom",
+            "tactile_controller.help.custom_buttons", "tactile_controller.help.trackball", "tactile_controller.help.sound_cues", "tactile_controller.help.sprint", "tactile_controller.help.curve", "tactile_controller.help.light_press",
+            "tactile_controller.help.release_when_down", "tactile_controller.help.hud_hints", "tactile_controller.help.pause_when_down",
+            "tactile_controller.help.keyboard_trackpads", "tactile_controller.help.stick_pointer", "tactile_controller.help.connected_by", "tactile_controller.help.click_feel",
+            "tactile_controller.preset.standard.about", "tactile_controller.preset.sneak_on_b.about", "tactile_controller.back_preset.none.about",
+            "tactile_controller.back_preset.jump_and_sneak.about", "tactile_controller.back_preset.hotbar.about");
 }

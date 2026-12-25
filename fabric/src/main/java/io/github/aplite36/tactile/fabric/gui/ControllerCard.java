@@ -48,16 +48,16 @@ final class ControllerCard extends AbstractWidget {
     static void drawStatus(GuiGraphicsExtractor g, Font font, int x, int y, int maxW) {
         ControllerService service = TactileClient.service();
         ControllerService.Connection c = service.connection();
-        g.text(font, Ui.fit(font, Component.translatable("tactile.card.name").getString(), maxW), x, y, Ui.TEXT, false);
+        g.text(font, Ui.fit(font, Component.translatable("tactile_controller.card.name").getString(), maxW), x, y, Ui.TEXT, false);
         if (c == null) {
-            String key = "tactile.quick_menu.status." + service.status().name().toLowerCase(Locale.ROOT);
+            String key = "tactile_controller.quick_menu.status." + service.status().name().toLowerCase(Locale.ROOT);
             // Up to two lines, so a long status isn't cut short in a narrow card.
             int ly = y + 12;
             var lines = font.split(Component.translatable(key), Math.max(40, maxW));
             for (int i = 0; i < Math.min(2, lines.size()); i++, ly += 10) g.text(font, lines.get(i), x, ly, Ui.TEXT_DIM, false);
             return;
         }
-        String line = Component.translatable("tactile.card.connection", TactileClient.connectionText(c.type()), Math.round(service.rateHz() / 10) * 10).getString();
+        String line = Component.translatable("tactile_controller.card.connection", TactileClient.connectionText(c.type()), Math.round(service.rateHz() / 10) * 10).getString();
         g.text(font, Ui.fit(font, line, maxW), x, y + 12, Ui.TEXT_DIM, false);
         BatteryStatus b = service.battery();
         int by = y + 26;
@@ -70,7 +70,7 @@ final class ControllerCard extends AbstractWidget {
             g.fill(x + 2, by + 2, x + 2 + fillW, by + 7, color);
             g.text(font, b.percent() + "%", x + 26, by + 1, Ui.TEXT_DIM, false);
         } else {
-            g.text(font, Component.translatable("tactile.quick_menu.battery_unknown"), x + 26, by + 1, Ui.TEXT_FAINT, false);
+            g.text(font, Component.translatable("tactile_controller.quick_menu.battery_unknown"), x + 26, by + 1, Ui.TEXT_FAINT, false);
         }
     }
 

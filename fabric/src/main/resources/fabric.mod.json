@@ -11,13 +11,13 @@
     "sources": "https://github.com/Aplite36/tactile"
   },
   "license": "MPL-2.0",
-  "icon": "assets/tactile/icon.png",
+  "icon": "assets/tactile_controller/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": ["io.github.aplite36.tactile.fabric.loader.FabricStart"],
     "modmenu": ["io.github.aplite36.tactile.fabric.loader.ModMenuButton"]
   },
-  "mixins": ["tactile.mixins.json"],
+  "mixins": ["tactile_controller.mixins.json"],
   "depends": {
     "fabricloader": ">=${loader}",
     "minecraft": "${minecraft}",

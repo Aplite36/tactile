@@ -9,7 +9,7 @@ plugins {
 sc.properties.tags(sc.current.version)
 
 version = "${sc.properties["mod.version"]}+${sc.current.project}"
-base.archivesName = sc.properties["mod.id"]
+base.archivesName = "tactile"
 
 val requiredJava: JavaVersion = if (sc.current.parsed >= "26.1") JavaVersion.VERSION_25 else JavaVersion.VERSION_21
 

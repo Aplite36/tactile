@@ -114,7 +114,7 @@ public final class TactileControlsScreen extends Screen implements TabSwitcher, 
     private ControllerState listenBaseline;
 
     public TactileControlsScreen(Screen parent) {
-        super(Component.translatable("tactile.controls.title"));
+        super(Component.translatable("tactile_controller.controls.title"));
         this.parent = parent;
     }
 
@@ -142,7 +142,7 @@ public final class TactileControlsScreen extends Screen implements TabSwitcher, 
     // ---- layout
 
     private static Component t(String key, Object... args) {
-        return Component.translatable("tactile.controls." + key, args);
+        return Component.translatable("tactile_controller.controls." + key, args);
     }
 
     /** A button's name as it's printed, short enough for a key cap. */
@@ -167,7 +167,7 @@ public final class TactileControlsScreen extends Screen implements TabSwitcher, 
     }
 
     static Component fullName(Control c) {
-        return Component.translatable("tactile.control." + c.name().toLowerCase(Locale.ROOT));
+        return Component.translatable("tactile_controller.control." + c.name().toLowerCase(Locale.ROOT));
     }
 
     /** What a button's row says it does. The pads also do something without being pressed. */
@@ -210,7 +210,7 @@ public final class TactileControlsScreen extends Screen implements TabSwitcher, 
         TactileConfig c = TactileClient.config();
         Presets.Layout layout = Presets.Layout.of(c);
         if (Presets.BackButtons.of(c) == Presets.BackButtons.CUSTOM) layout = Presets.Layout.CUSTOM;
-        Component label = t("layout", Component.translatable("tactile.preset." + layout.name().toLowerCase(Locale.ROOT)));
+        Component label = t("layout", Component.translatable("tactile_controller.preset." + layout.name().toLowerCase(Locale.ROOT)));
         int lw = font.width(label) + 24;
         layoutButton = new Tile(f.right() - 6 - lw, f.y() + 4, lw, 16, label, () -> open(Popup.LAYOUTS)).arrow();
         done = new FooterButton("B", Ui.wayOut(parent), true, this::onClose);
@@ -317,7 +317,7 @@ public final class TactileControlsScreen extends Screen implements TabSwitcher, 
         list = addRenderableWidget(new SectionList(minecraft, p.w - 2));
         String now = TactileClient.config().action(selected);
         if (Parked.on) {
-            list.header(Component.translatable("tactile.picker.tactile"));
+            list.header(Component.translatable("tactile_controller.picker.tactile"));
             for (Action a : List.of(Action.RADIAL_MENU, Action.GYRO_TOGGLE, Action.GYRO_HOLD)) more(a.id(), null, now);
         }
         var categories = Actions.keyBindings();
@@ -352,7 +352,7 @@ public final class TactileControlsScreen extends Screen implements TabSwitcher, 
         Presets.BackButtons back = Presets.BackButtons.of(c);
         int y = p.y + 14;
         for (Presets.Layout l : List.of(Presets.Layout.STANDARD, Presets.Layout.SNEAK_ON_B)) {
-            String key = "tactile.preset." + l.name().toLowerCase(Locale.ROOT);
+            String key = "tactile_controller.preset." + l.name().toLowerCase(Locale.ROOT);
             Tile tile = cell(new Tile(p.x + 5, y, p.w - 10, 21, Component.translatable(key), () -> {
                 editor.apply(l);
                 refresh();
@@ -362,7 +362,7 @@ public final class TactileControlsScreen extends Screen implements TabSwitcher, 
         }
         y += 13;
         for (Presets.BackButtons b : List.of(Presets.BackButtons.NONE, Presets.BackButtons.JUMP_AND_SNEAK, Presets.BackButtons.HOTBAR)) {
-            String key = "tactile.back_preset." + b.name().toLowerCase(Locale.ROOT);
+            String key = "tactile_controller.back_preset." + b.name().toLowerCase(Locale.ROOT);
             cell(new Tile(p.x + 5, y, p.w - 10, 21, Component.translatable(key), () -> {
                 editor.apply(b);
                 refresh();
@@ -445,11 +445,11 @@ public final class TactileControlsScreen extends Screen implements TabSwitcher, 
             hint("X", t("find"), this::startListening);
             hint("Y", t("undo"), this::undo).active = editor.canUndo();
         } else {
-            if (popup == Popup.MORE) hint("L1 R1", Component.translatable("tactile.hint.category"), null);
+            if (popup == Popup.MORE) hint("L1 R1", Component.translatable("tactile_controller.hint.category"), null);
             hint("A", t("choose"), null);
             if (popup == Popup.LAYOUTS || popup == Popup.PAD) hint("Y", t("undo"), this::undo).active = editor.canUndo();
         }
-        if (popup != Popup.NONE) hint("B", Component.translatable("tactile.hint.back"), this::onClose);
+        if (popup != Popup.NONE) hint("B", Component.translatable("tactile_controller.hint.back"), this::onClose);
         int x = f.x() + 10 + (barShown() ? 8 + Math.min(font.width(barText()), barW()) + 10 : 0);
         for (FooterButton b : footer) {
             b.setPosition(x, f.footerButtonY());

@@ -29,7 +29,7 @@ tasks.named<ProcessResources>("processResources") {
     ) + minecraft
     inputs.properties(props)
     filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml")) { expand(props) }
-    if (neoforge) exclude("fabric.mod.json") else exclude("META-INF/neoforge.mods.toml", "tactile-neoforge.mixins.json")
+    if (neoforge) exclude("fabric.mod.json") else exclude("META-INF/neoforge.mods.toml", "tactile_controller-neoforge.mixins.json")
     // Accessors for the container screens that draw their recipes by hand, which 26.4 replaced with widgets
     val oldMixins = if (sc.current.parsed >= "26.4") emptyList() else listOf("RecipeBookAccessor", "RecipeBookPageAccessor",
         "OverlayRecipeAccessor", "StonecutterScreenAccessor", "LoomScreenAccessor", "MerchantScreenAccessor", "SignScreenAccessor", "SignLiftMixin").map { "old.$it" }

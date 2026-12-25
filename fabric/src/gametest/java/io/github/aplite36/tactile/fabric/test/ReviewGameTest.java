@@ -230,21 +230,21 @@ public final class ReviewGameTest implements FabricClientGameTest {
             Path dir = fresh();
             ProfileStore profiles = store(dir.resolve("profiles"));
             profiles.saveCurrent(named("Default", 123));
-            if (broken != null) Files.writeString(dir.resolve("tactile.json"), broken);
+            if (broken != null) Files.writeString(dir.resolve("tactile_controller.json"), broken);
             Class<?> type = Class.forName("io.github.aplite36.tactile.fabric.ConfigStore");
             Constructor<?> c = type.getDeclaredConstructor(Path.class);
             c.setAccessible(true);
             Method start = TactileClient.class.getDeclaredMethod("startingConfig", type, ProfileStore.class);
             start.setAccessible(true);
-            TactileConfig got = (TactileConfig) start.invoke(null, c.newInstance(dir.resolve("tactile.json")), profiles);
+            TactileConfig got = (TactileConfig) start.invoke(null, c.newInstance(dir.resolve("tactile_controller.json")), profiles);
             check(got.camera.yawSpeed == 123, "with a settings file of '" + broken + "' the saved profile is used");
             check(profiles.load(got, "Default").camera.yawSpeed == 123, "and isn't written over");
-            if (broken != null) check(Files.exists(dir.resolve("tactile.json.broken")), "the broken file is kept");
+            if (broken != null) check(Files.exists(dir.resolve("tactile_controller.json.broken")), "the broken file is kept");
         }
     }
 
     private void settingsBrokenWhilePlaying() throws Exception {
-        Path file = TactileClient.loader().configDir().resolve("tactile.json");
+        Path file = TactileClient.loader().configDir().resolve("tactile_controller.json");
         ctx.runOnClient(mc -> {
             TactileClient.config().camera.yawSpeed = 222;
             TactileClient.saveConfig();
@@ -339,7 +339,7 @@ public final class ReviewGameTest implements FabricClientGameTest {
     }
 
     private void oneTactileButton() {
-        String name = net.minecraft.network.chat.Component.translatable("tactile.controls_button").getString();
+        String name = net.minecraft.network.chat.Component.translatable("tactile_controller.controls_button").getString();
         ctx.runOnClient(mc -> {
             Screen controls = new ControlsScreen(null, mc.options);
             for (int i = 0; i < 3; i++) {
@@ -592,7 +592,7 @@ public final class ReviewGameTest implements FabricClientGameTest {
         ctx.runOnClient(mc -> mc.gui.setScreen(new SettingsScreen(null, SettingsScreen.Section.MENUS)));
         ctx.waitTicks(3);
         float speed = ctx.computeOnClient(mc -> {
-            AbstractWidget row = named(mc.gui.screen(), net.minecraft.network.chat.Component.translatable("tactile.option.trackpad_speed").getString());
+            AbstractWidget row = named(mc.gui.screen(), net.minecraft.network.chat.Component.translatable("tactile_controller.option.trackpad_speed").getString());
             double y = row.getY() + row.getHeight() / 2.0, x = row.getRight() - 70;
             Screen s = mc.gui.screen();
             s.mouseClicked(mouse(x, y), false);

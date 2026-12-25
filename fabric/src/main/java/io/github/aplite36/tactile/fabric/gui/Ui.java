@@ -104,7 +104,7 @@ final class Ui {
     }
 
     static Identifier sprite(String path) {
-        return Identifier.fromNamespaceAndPath("tactile", path);
+        return Identifier.fromNamespaceAndPath("tactile_controller", path);
     }
 
     /** Screen pixels per GUI pixel. */
@@ -253,7 +253,7 @@ final class Ui {
 
     /** What B does on a page: back to another of Tactile's, or out of them. Also on the button that does the same. */
     static Component wayOut(@Nullable Screen parent) {
-        return Component.translatable(parent != null && ButtonHints.ownScreen(parent) ? "tactile.hint.back" : "tactile.hint.close");
+        return Component.translatable(parent != null && ButtonHints.ownScreen(parent) ? "tactile_controller.hint.back" : "tactile_controller.hint.close");
     }
 
     static void tickMark(GuiGraphicsExtractor g, int x, int y) {
@@ -264,11 +264,11 @@ final class Ui {
     /** A tick and "now", after the action a button has already. */
     static void now(GuiGraphicsExtractor g, Font font, int x, int y) {
         tickMark(g, x, y);
-        g.text(font, Component.translatable("tactile.controls.now"), x + 10, y, SELECTED, false);
+        g.text(font, Component.translatable("tactile_controller.controls.now"), x + 10, y, SELECTED, false);
     }
 
     static int nowWidth(Font font) {
-        return 10 + font.width(Component.translatable("tactile.controls.now"));
+        return 10 + font.width(Component.translatable("tactile_controller.controls.now"));
     }
 
     static String[] hint(String... keysThenLabel) {

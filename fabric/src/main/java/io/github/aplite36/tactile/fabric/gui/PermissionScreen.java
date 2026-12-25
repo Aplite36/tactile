@@ -27,19 +27,19 @@ public final class PermissionScreen extends Screen {
     private long checkedMs;
 
     public PermissionScreen(Screen parent) {
-        super(Component.translatable("tactile.permission.title"));
+        super(Component.translatable("tactile_controller.permission.title"));
         this.parent = parent;
     }
 
     @Override
     protected void init() {
         f = Frame.of(width, height);
-        ask = addRenderableWidget(new FlatButton(Component.translatable("tactile.permission.ask"), true,
+        ask = addRenderableWidget(new FlatButton(Component.translatable("tactile_controller.permission.ask"), true,
                 () -> {
                     MacInputMonitoring.request();
                     checkedMs = 0;
                 }));
-        open = addRenderableWidget(new FlatButton(Component.translatable("tactile.permission.open"),
+        open = addRenderableWidget(new FlatButton(Component.translatable("tactile_controller.permission.open"),
                 MacInputMonitoring::openSettings));
         int skipW = font.width(Ui.wayOut(parent)) + 24;
         skip = addRenderableWidget(new FlatButton(Ui.wayOut(parent), this::onClose)
@@ -72,7 +72,7 @@ public final class PermissionScreen extends Screen {
     private int layoutSteps(GuiGraphicsExtractor g) {
         int y = f.top() + 10;
         List<FormattedCharSequence> lead = showLead
-                ? font.split(Component.translatable("tactile.permission.lead"), f.w() - 2 * PAD) : List.of();
+                ? font.split(Component.translatable("tactile_controller.permission.lead"), f.w() - 2 * PAD) : List.of();
         for (FormattedCharSequence line : lead) {
             if (g != null) g.text(font, line, f.x() + PAD, y, Ui.TEXT_DIM, false);
             y += 10;
@@ -80,7 +80,7 @@ public final class PermissionScreen extends Screen {
         if (showLead) y += 8;
         for (int i = 1; i <= 3; i++) {
             if (g != null) Ui.key(g, font, f.x() + PAD, y, Integer.toString(i));
-            for (FormattedCharSequence line : font.split(Component.translatable("tactile.permission.step" + i), textW())) {
+            for (FormattedCharSequence line : font.split(Component.translatable("tactile_controller.permission.step" + i), textW())) {
                 if (g != null) g.text(font, line, textX(), y, Ui.TEXT, false);
                 y += 10;
             }
@@ -101,7 +101,7 @@ public final class PermissionScreen extends Screen {
         boolean ok = access == MacInputMonitoring.Access.GRANTED;
         int dot = ok ? 0xFF81C784 : 0xFFFFD54F;
         Ui.rounded(g, f.x() + PAD + 2, y + 1, 6, 6, dot);
-        String key = "tactile.permission.status." + access.name().toLowerCase(java.util.Locale.ROOT);
+        String key = "tactile_controller.permission.status." + access.name().toLowerCase(java.util.Locale.ROOT);
         g.text(font, Ui.fit(font, Component.translatable(key).getString(), f.w() - 2 * PAD - 12),
                 f.x() + PAD + 12, y, ok ? Ui.TEXT : Ui.TEXT_DIM, false);
     }
@@ -120,7 +120,7 @@ public final class PermissionScreen extends Screen {
         super.extractBackground(g);
         g.fill(0, 0, width, height, Ui.BACKDROP);
         f.draw(g, font, title, skip.getX(),
-                Ui.hint("A", Component.translatable("tactile.hint.select").getString()),
+                Ui.hint("A", Component.translatable("tactile_controller.hint.select").getString()),
                 Ui.hint("B", Ui.wayOut(parent).getString()));
         layoutSteps(g);
     }

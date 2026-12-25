@@ -40,8 +40,8 @@ public final class SettingsFilesGameTest implements FabricClientGameTest {
     private record Config(Path dir, Path file, ConfigStore store, ProfileStore profiles) {
         static Config make() throws IOException {
             Path dir = Files.createTempDirectory("tactile-files");
-            Path file = dir.resolve("tactile.json");
-            return new Config(dir, file, new ConfigStore(file), new ProfileStore(dir.resolve("tactile").resolve("profiles")));
+            Path file = dir.resolve("tactile_controller.json");
+            return new Config(dir, file, new ConfigStore(file), new ProfileStore(dir.resolve("tactile_controller").resolve("profiles")));
         }
 
         /** Whether any file here still says exactly this. */
@@ -78,9 +78,9 @@ public final class SettingsFilesGameTest implements FabricClientGameTest {
         TactileConfig used = withSpeed(200);
         used.profile = "Used";
         two.profiles.saveCurrent(used);
-        two.dir.resolve("tactile/profiles/Used.json").toFile().setLastModified(1_000_000_000_000L);
+        two.dir.resolve("tactile_controller/profiles/Used.json").toFile().setLastModified(1_000_000_000_000L);
         two.profiles.saveCurrent(withSpeed(300));
-        two.dir.resolve("tactile/profiles/Default.json").toFile().setLastModified(1_100_000_000_000L);
+        two.dir.resolve("tactile_controller/profiles/Default.json").toFile().setLastModified(1_100_000_000_000L);
         two.profiles.saveCurrent(used);
         Files.writeString(two.file, "{");
         check(two.store.load(two.profiles).profile.equals("Used"), "with two profiles, the one last in use comes back, even unchanged");
@@ -188,10 +188,10 @@ public final class SettingsFilesGameTest implements FabricClientGameTest {
 
         TactileConfig friend = withSpeed(300);
         friend.profile = "Friend";
-        Files.writeString(c.dir.resolve("tactile/profiles/download 1.json"), new Gson().toJson(friend));
+        Files.writeString(c.dir.resolve("tactile_controller/profiles/download 1.json"), new Gson().toJson(friend));
         check(c.profiles.load(pvp, "download 1").camera.yawSpeed == 300, "a profile file copied in goes by its file name");
 
-        Path broken = c.dir.resolve("tactile/profiles/Profile.json");
+        Path broken = c.dir.resolve("tactile_controller/profiles/Profile.json");
         Files.writeString(broken, "mine{");
         c.profiles.create(pvp);
         check(c.kept("mine{"), "a new profile doesn't replace a broken file with its name");

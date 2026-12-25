@@ -1,5 +1,5 @@
 # Per-version settings. Add a table per Minecraft version when porting.
-mod.id = "tactile"
+mod.id = "tactile_controller"
 mod.name = "Tactile"
 mod.group = "io.github.aplite36.tactile"
 mod.version = "0.1.0"
