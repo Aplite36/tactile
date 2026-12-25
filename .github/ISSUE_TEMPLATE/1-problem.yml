@@ -1,0 +1,70 @@
+name: Report a problem
+description: Something is broken or doesn't work as you'd expect.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look at the [help page](https://github.com/Aplite36/tactile/blob/main/docs/help.md) first. Most connection problems come from Steam still running, or from a missing permission on a Mac.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what happened, and what did you expect? A picture or video helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options: [26.4.1, "26.4", "26.3", "26.2", 26.1.2, 26.1.1, "26.1", 1.21.11, 1.21.1]
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod loader
+      options: [Fabric, NeoForge]
+    validations:
+      required: true
+  - type: input
+    id: tactile
+    attributes:
+      label: Tactile version
+      description: In the game, press the Steam button, then choose "All settings" and "More". It's at the bottom.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Computer
+      options: [Mac, Windows, Linux, Steam Deck]
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How is the controller connected?
+      options: [Wireless puck, USB cable, Bluetooth, It doesn't connect]
+    validations:
+      required: true
+  - type: dropdown
+    id: steam
+    attributes:
+      label: Was Steam running?
+      options: ["No", "Yes", I'm not sure]
+    validations:
+      required: true
+  - type: input
+    id: mods
+    attributes:
+      label: Other mods
+      description: Does it still happen with only Tactile (and Fabric API) installed? If not, which mods do you use?
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Drag in `logs/latest.log` from your Minecraft folder. If the game crashed, add the newest file from `crash-reports` too.
+        Anyone can read it, and it can hold your player name and your computer's user name, so check it first.

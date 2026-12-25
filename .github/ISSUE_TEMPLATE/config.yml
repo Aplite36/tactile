@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help page
+    url: https://github.com/Aplite36/tactile/blob/main/docs/help.md
+    about: The buttons, how to connect, and fixes for common problems.

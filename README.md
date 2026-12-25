@@ -46,7 +46,7 @@ The [install page](docs/install.md) has the steps for each launcher.
 
 ## Help
 
-The [help page](docs/help.md) lists the buttons and fixes for common problems. Still stuck? [Report a problem](https://github.com/Aplite36/tactile/issues).
+The [help page](docs/help.md) lists the buttons and fixes for common problems. Still stuck? [Report a problem](https://github.com/Aplite36/tactile/issues/new/choose).
 
 ## Building it yourself
 

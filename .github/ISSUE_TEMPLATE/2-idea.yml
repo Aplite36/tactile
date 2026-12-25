@@ -1,0 +1,16 @@
+name: Suggest an idea
+description: Something you'd like Tactile to do, or do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Say what is hard or missing now. That helps more than only naming a setting.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: If you have something in mind, such as a button, a menu or another game that does it well.
