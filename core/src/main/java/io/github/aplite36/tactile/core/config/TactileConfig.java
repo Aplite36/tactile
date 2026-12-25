@@ -345,14 +345,14 @@ public final class TactileConfig {
     private void upgrade() {
         if (version < 2 && camera != null
                 && camera.yawSpeed == 330f && camera.pitchSpeed == 220f && camera.curve == 2.0f) {
-            // Playtest 2026-12-13: full stick felt slightly fast, fine aim was right.
+            // Full stick used to turn a little faster.
             Camera fresh = new Camera();
             camera.yawSpeed = fresh.yawSpeed;
             camera.pitchSpeed = fresh.pitchSpeed;
             camera.curve = fresh.curve;
         }
         if (version < 5) {
-            // Playtest 2026-12-25: both trackpad speeds were too fast, so 100% is now what 70% was.
+            // Both trackpad speeds used to be faster: 100% is now what 70% was.
             // A speed someone chose keeps its feel; one left alone gets the new 100%.
             if (menus != null) menus.trackpadSpeed = sameFeel(menus.trackpadSpeed);
             if (trackpads != null) trackpads.trackballSpeed = sameFeel(trackpads.trackballSpeed);
