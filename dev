@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# One entry point for working on Tactile. Fetches Java 25 the first time if it's missing.
+#
+#   ./dev probe [seconds]   connect to the controller outside Minecraft and show live input
+#   ./dev run [version]     start Minecraft with Tactile loaded (26.4, or 26.4.1, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1)
+#   ./dev test              run the core tests
+#   ./dev build [version]   build the mod jar (fabric/versions/<version>/build/libs)
+#   ./dev gametest [version]  play a test world with a simulated controller and check the controls
+#
+# For NeoForge, use 1.21.1-neoforge as the version.
+#
+# On macOS, run it from Terminal: Terminal already has Input Monitoring permission,
+# and Java inherits it. Quit Steam first so it doesn't grab the controller.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+java_major() { env -u JAVA_HOME "$1" -version 2>&1 | sed -nE 's/.*version "([0-9]+).*/\1/p' | head -1; }
+
+find_java() {
+    local candidates=()
+    [[ -n "${JAVA_HOME:-}" ]] && candidates+=("$JAVA_HOME/bin/java")
+    for d in .jdk/*/Contents/Home .jdk/*; do [[ -x "$d/bin/java" ]] && candidates+=("$d/bin/java"); done
+    command -v java >/dev/null 2>&1 && candidates+=("$(command -v java)")
+    if [[ "$(uname)" == Darwin ]] && /usr/libexec/java_home -v 25+ >/dev/null 2>&1; then
+        candidates+=("$(/usr/libexec/java_home -v 25+)/bin/java")
+    fi
+    for j in "${candidates[@]}"; do
+        local v; v="$(java_major "$j" || true)"
+        if [[ -n "$v" && "$v" -ge 25 ]]; then echo "$j"; return 0; fi
+    done
+    return 1
+}
+
+download_java() {
+    local os arch
+    case "$(uname)" in Darwin) os=mac ;; Linux) os=linux ;; *) echo "Unsupported OS, install Java 25 yourself" >&2; exit 1 ;; esac
+    case "$(uname -m)" in arm64|aarch64) arch=aarch64 ;; x86_64) arch=x64 ;; *) echo "Unsupported CPU" >&2; exit 1 ;; esac
+    echo "Java 25 not found. Downloading Eclipse Temurin 25 into .jdk/ (about 200 MB, once)..." >&2
+    mkdir -p .jdk
+    curl -fL --progress-bar "https://api.adoptium.net/v3/binary/latest/25/ga/$os/$arch/jdk/hotspot/normal/eclipse" -o .jdk/jdk.tar.gz
+    tar -xzf .jdk/jdk.tar.gz -C .jdk
+    rm .jdk/jdk.tar.gz
+}
+
+step() { printf '\n\033[1m==> %s\033[0m\n' "$*" >&2; }
+
+step "Looking for Java 25"
+JAVA="$(find_java || true)"
+if [[ -z "$JAVA" ]]; then
+    download_java
+    JAVA="$(find_java)"
+fi
+# Ask Java where it really lives. On macOS /usr/bin/java is a shortcut, and pointing
+# JAVA_HOME at /usr makes it call itself forever.
+JAVA_HOME="$(env -u JAVA_HOME "$JAVA" -XshowSettings:properties -version 2>&1 | sed -n 's/^ *java\.home = //p' | head -1)"
+if [[ -z "$JAVA_HOME" || ! -x "$JAVA_HOME/bin/java" ]]; then
+    echo "Couldn't work out where Java is installed ($JAVA)." >&2
+    exit 1
+fi
+export JAVA_HOME
+JAVA="$JAVA_HOME/bin/java"
+echo "Using Java in $JAVA_HOME" >&2
+if [[ ! -d "$HOME/.gradle/wrapper/dists" ]]; then
+    echo "First run: Gradle downloads itself (about 150 MB) and the build tools. This takes a few minutes." >&2
+fi
+
+cmd="${1:-help}"
+shift || true
+
+# run, build and gametest take a Minecraft version first; without one it's 26.4.
+mc=26.4
+if [[ "$cmd" =~ ^(run|build|gametest)$ && "${1:-}" =~ ^[0-9]+\. ]]; then
+    mc="$1"
+    shift
+    if ! grep -qF "[\"$mc\"]" fabric/stonecutter.properties.toml; then
+        echo "Tactile isn't set up for Minecraft $mc. The versions are in fabric/stonecutter.properties.toml." >&2
+        exit 1
+    fi
+fi
+case "$cmd" in
+    probe)
+        step "Building the probe (skips the Minecraft setup)"
+        sh ./gradlew --console=plain --configure-on-demand :core:probeJar
+        step "Starting the probe"
+        # Run the jar directly so it is Terminal's own child process (keeps Input Monitoring).
+        exec "$JAVA" --enable-native-access=ALL-UNNAMED -jar core/build/libs/tactile-probe.jar "$@"
+        ;;
+    run)   step "Starting Minecraft (the first run downloads the game, a few minutes)"
+           # No Gradle daemon: the game stays a child of Terminal, so it keeps Input Monitoring.
+           exec sh ./gradlew --no-daemon --configure-on-demand :fabric:$mc:runClient "$@" ;;
+    gametest) exec sh ./gradlew --configure-on-demand :fabric:$mc:runClientGameTest "$@" ;;
+    test)  exec sh ./gradlew --configure-on-demand :core:test "$@" ;;
+    build) exec sh ./gradlew --configure-on-demand :fabric:$mc:build "$@" ;;
+    *)     sed -n '2,13p' "$0"; exit 1 ;;
+esac

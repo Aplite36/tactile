@@ -1,0 +1,254 @@
+{
+ "inputs": {
+  "chord44": {
+   "fs": 44100,
+   "n": 44100
+  },
+  "noise48": {
+   "fs": 48000,
+   "n": 19200
+  },
+  "chime44": {
+   "fs": 44100,
+   "n": 35280
+  },
+  "chime48": {
+   "fs": 48000,
+   "n": 38400
+  },
+  "crunch44": {
+   "fs": 44100,
+   "n": 22050
+  },
+  "clicks48": {
+   "fs": 48000,
+   "n": 28800
+  },
+  "held44": {
+   "fs": 44100,
+   "n": 88200
+  }
+ },
+ "cases": [
+  {
+   "name": "chord_default_4k",
+   "input": "chord44",
+   "fsOut": 4000,
+   "params": {},
+   "volume": 1.0,
+   "pitch": 1.0,
+   "n": 2400
+  },
+  {
+   "name": "chord_default_8k",
+   "input": "chord44",
+   "fsOut": 8000,
+   "params": {},
+   "volume": 1.0,
+   "pitch": 1.0,
+   "n": 4800
+  },
+  {
+   "name": "chord_layers_4k",
+   "input": "chord44",
+   "fsOut": 4000,
+   "params": {
+    "buzz": 0.6,
+    "tone": 150,
+    "follow": 0.5,
+    "snap": 0.5,
+    "tighten": 0.5,
+    "speed": -3,
+    "release": 90
+   },
+   "volume": 0.8,
+   "pitch": 0.9,
+   "n": 2400
+  },
+  {
+   "name": "chord_nohighs_8k",
+   "input": "chord44",
+   "fsOut": 8000,
+   "params": {
+    "highs": 0,
+    "snap": 0,
+    "tighten": 0,
+    "strength": -4
+   },
+   "volume": 1.0,
+   "pitch": 1.25,
+   "n": 4800
+  },
+  {
+   "name": "noise_highs_4k",
+   "input": "noise48",
+   "fsOut": 4000,
+   "params": {
+    "highs": 1.0,
+    "release": 40
+   },
+   "volume": 1.0,
+   "pitch": 1.0,
+   "n": 1600
+  },
+  {
+   "name": "noise_highs_8k",
+   "input": "noise48",
+   "fsOut": 8000,
+   "params": {
+    "highs": 1.0,
+    "muffle": 0.4
+   },
+   "volume": 1.0,
+   "pitch": 0.8,
+   "n": 4000
+  },
+  {
+   "name": "chime_auto_4k",
+   "input": "chime44",
+   "fsOut": 4000,
+   "params": {
+    "strength": 0,
+    "sound": 1.0,
+    "buzz": 0.0,
+    "tone": 200,
+    "follow": 0.3,
+    "snap": 0.15,
+    "tighten": 0.15,
+    "release": 60,
+    "speed": 0,
+    "lower": 0,
+    "highs": 0.5,
+    "auto_lower": 1,
+    "length": 15000
+   },
+   "volume": 1.0,
+   "pitch": 1.0,
+   "n": 3200
+  },
+  {
+   "name": "chime_lower_8k",
+   "input": "chime48",
+   "fsOut": 8000,
+   "params": {
+    "lower": 12,
+    "highs": 0.3,
+    "length": 15000
+   },
+   "volume": 1.0,
+   "pitch": 1.0,
+   "n": 6400
+  },
+  {
+   "name": "chime_xp_4k",
+   "input": "chime44",
+   "fsOut": 4000,
+   "params": {
+    "strength": 0,
+    "sound": 1.0,
+    "buzz": 0.0,
+    "tone": 200,
+    "follow": 0.3,
+    "snap": 0.15,
+    "tighten": 0.15,
+    "release": 60,
+    "speed": 0,
+    "lower": 26,
+    "highs": 0.3,
+    "auto_lower": 0,
+    "length": 15000
+   },
+   "volume": 1.0,
+   "pitch": 1.1,
+   "n": 2909
+  },
+  {
+   "name": "crunch_auto_4k",
+   "input": "crunch44",
+   "fsOut": 4000,
+   "params": {
+    "auto_lower": 1,
+    "length": 300
+   },
+   "volume": 1.0,
+   "pitch": 0.8,
+   "n": 1200
+  },
+  {
+   "name": "clicks_snap_4k",
+   "input": "clicks48",
+   "fsOut": 4000,
+   "params": {
+    "snap": 0.8,
+    "release": 20,
+    "muffle": 0.5,
+    "tone": 300
+   },
+   "volume": 1.0,
+   "pitch": 1.0,
+   "n": 2400
+  },
+  {
+   "name": "clicks_buzz_8k",
+   "input": "clicks48",
+   "fsOut": 8000,
+   "params": {
+    "buzz": 0.4,
+    "tone": 120,
+    "follow": 1.0,
+    "speed": 4
+   },
+   "volume": 0.5,
+   "pitch": 1.0,
+   "n": 3809
+  },
+  {
+   "name": "held_cut_4k",
+   "input": "held44",
+   "fsOut": 4000,
+   "params": {
+    "length": 300,
+    "strength": -6
+   },
+   "volume": 0.7,
+   "pitch": 1.0,
+   "n": 1200
+  },
+  {
+   "name": "held_full_8k",
+   "input": "held44",
+   "fsOut": 8000,
+   "params": {
+    "length": 15000,
+    "speed": 2,
+    "highs": 0
+   },
+   "volume": 1.0,
+   "pitch": 1.1,
+   "n": 12958
+  },
+  {
+   "name": "held_hunger_4k",
+   "input": "held44",
+   "fsOut": 4000,
+   "params": {
+    "strength": 0,
+    "sound": 1.0,
+    "buzz": 0.4,
+    "tone": 140,
+    "follow": 0.3,
+    "snap": 0.15,
+    "tighten": 0.15,
+    "release": 120,
+    "speed": -10,
+    "lower": 0,
+    "highs": 0.8,
+    "auto_lower": 0,
+    "length": 15000
+   },
+   "volume": 1.0,
+   "pitch": 1.0,
+   "n": 14254
+  }
+ ]
+}

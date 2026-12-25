@@ -1,0 +1,247 @@
+{
+  "device": {
+    "pid": "0x1303",
+    "name": "Steam Controller (Bluetooth LE)"
+  },
+  "steps": {
+    "digital": {
+      "A": {
+        "status": "OK",
+        "bits": "0x00000001",
+        "names": "A"
+      },
+      "B": {
+        "status": "OK",
+        "bits": "0x00000002",
+        "names": "B"
+      },
+      "X": {
+        "status": "OK",
+        "bits": "0x00000004",
+        "names": "X"
+      },
+      "Y": {
+        "status": "OK",
+        "bits": "0x00000008",
+        "names": "Y"
+      },
+      "DPAD_UP": {
+        "status": "OK",
+        "bits": "0x00002000",
+        "names": "DPAD_UP"
+      },
+      "DPAD_DOWN": {
+        "status": "OK",
+        "bits": "0x00000400",
+        "names": "DPAD_DOWN"
+      },
+      "DPAD_LEFT": {
+        "status": "OK",
+        "bits": "0x00001000",
+        "names": "DPAD_LEFT"
+      },
+      "DPAD_RIGHT": {
+        "status": "OK",
+        "bits": "0x00000800",
+        "names": "DPAD_RIGHT"
+      },
+      "LB": {
+        "status": "OK",
+        "bits": "0x00080000",
+        "names": "LB"
+      },
+      "RB": {
+        "status": "OK",
+        "bits": "0x00000200",
+        "names": "RB"
+      },
+      "LT_CLICK": {
+        "status": "OK",
+        "bits": "0x08000000",
+        "names": "LT_CLICK"
+      },
+      "RT_CLICK": {
+        "status": "OK",
+        "bits": "0x00800000",
+        "names": "RT_CLICK"
+      },
+      "L3": {
+        "status": "OK",
+        "bits": "0x00008000",
+        "names": "L3"
+      },
+      "R3": {
+        "status": "OK",
+        "bits": "0x00000020",
+        "names": "R3"
+      },
+      "L4": {
+        "status": "OK",
+        "bits": "0x00020000",
+        "names": "L4"
+      },
+      "L5": {
+        "status": "OK",
+        "bits": "0x00040000",
+        "names": "L5"
+      },
+      "R4": {
+        "status": "OK",
+        "bits": "0x00000080",
+        "names": "R4"
+      },
+      "R5": {
+        "status": "OK",
+        "bits": "0x00000100",
+        "names": "R5"
+      },
+      "VIEW": {
+        "status": "MISMATCH",
+        "bits": "0x00004000",
+        "names": "MENU"
+      },
+      "MENU": {
+        "status": "MISMATCH",
+        "bits": "0x00000040",
+        "names": "VIEW"
+      },
+      "QAM": {
+        "status": "OK",
+        "bits": "0x00000010",
+        "names": "QAM"
+      },
+      "L_PAD_CLICK": {
+        "status": "OK",
+        "bits": "0x04000000",
+        "names": "L_PAD_CLICK"
+      },
+      "R_PAD_CLICK": {
+        "status": "OK",
+        "bits": "0x00400000",
+        "names": "R_PAD_CLICK"
+      }
+    },
+    "touch": {
+      "grips_off": {
+        "L_GRIP_TOUCH": 0.0,
+        "R_GRIP_TOUCH": 0.0,
+        "L_STICK_TOUCH": 0.0,
+        "R_STICK_TOUCH": 0.0,
+        "L_PAD_TOUCH": 0.0,
+        "R_PAD_TOUCH": 0.0
+      },
+      "grips_on": {
+        "L_GRIP_TOUCH": 1.0,
+        "R_GRIP_TOUCH": 0.94
+      },
+      "left_grip_only": {
+        "L_GRIP_TOUCH": 1.0
+      },
+      "right_grip_only": {
+        "R_GRIP_TOUCH": 1.0
+      },
+      "l_stick_touch": {
+        "L_STICK_TOUCH": 1.0
+      },
+      "r_stick_touch": {
+        "R_STICK_TOUCH": 1.0
+      },
+      "l_pad_touch": {
+        "L_PAD_TOUCH": 1.0
+      },
+      "r_pad_touch": {
+        "R_PAD_TOUCH": 1.0
+      }
+    },
+    "analog": {
+      "left_stick": {
+        "lx": [
+          -32767,
+          32767
+        ],
+        "ly": [
+          -32767,
+          32767
+        ]
+      },
+      "right_stick": {
+        "rx": [
+          -32767,
+          32767
+        ],
+        "ry": [
+          -32767,
+          32767
+        ]
+      },
+      "left_trigger": {
+        "lt": [
+          0,
+          32767
+        ]
+      },
+      "right_trigger": {
+        "rt": [
+          0,
+          32767
+        ]
+      },
+      "left_pad": {
+        "lpad_x": [
+          -26440,
+          32766
+        ],
+        "lpad_y": [
+          -32766,
+          32766
+        ],
+        "lpad_p": [
+          0,
+          757
+        ]
+      },
+      "right_pad": {
+        "rpad_x": [
+          -32766,
+          32766
+        ],
+        "rpad_y": [
+          -32766,
+          32766
+        ],
+        "rpad_p": [
+          0,
+          24296
+        ]
+      }
+    },
+    "imu": {
+      "packets": 361,
+      "rate_hz": 72.3,
+      "gap_ms_p50": 14.98,
+      "gap_ms_p99": 29.83,
+      "gap_ms_max": 30.38,
+      "gyro_bias_dps": [
+        -0.002,
+        -0.004,
+        -0.002
+      ],
+      "gyro_noise_dps": [
+        0.034,
+        0.101,
+        0.014
+      ],
+      "accel_g": [
+        0.004,
+        -0.178,
+        0.975
+      ],
+      "imu_ts_unique": 361,
+      "yaw90_integrated_deg": [
+        17.5,
+        -0.9,
+        89.0
+      ]
+    }
+  }
+}

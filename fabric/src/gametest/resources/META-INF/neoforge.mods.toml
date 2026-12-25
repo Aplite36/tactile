@@ -1,0 +1,18 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MPL-2.0"
+
+[[mods]]
+modId = "tactile_gametest"
+version = "1.0.0"
+displayName = "Tactile in-game tests"
+
+[[mixins]]
+config = "tactile-gametest.mixins.json"
+
+[[dependencies.tactile_gametest]]
+modId = "tactile"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"

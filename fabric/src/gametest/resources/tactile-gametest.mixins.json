@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "io.github.aplite36.tactile.fabric.test.old.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [${test_mixins}],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

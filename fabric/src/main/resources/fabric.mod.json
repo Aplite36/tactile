@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Full support for the 2026 Steam Controller: sticks, trackpads, back buttons, grip sense and haptics.",
+  "authors": ["Aplite36"],
+  "contact": {
+    "homepage": "https://github.com/Aplite36/tactile",
+    "issues": "https://github.com/Aplite36/tactile/issues",
+    "sources": "https://github.com/Aplite36/tactile"
+  },
+  "license": "MPL-2.0",
+  "icon": "assets/tactile/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.aplite36.tactile.fabric.loader.FabricStart"],
+    "modmenu": ["io.github.aplite36.tactile.fabric.loader.ModMenuButton"]
+  },
+  "mixins": ["tactile.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}",
+    "fabric-api": ">=${fabric_api}"
+  }
+}

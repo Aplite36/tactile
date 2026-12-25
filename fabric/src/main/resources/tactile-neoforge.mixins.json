@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "io.github.aplite36.tactile.fabric.mixin.neoforge",
+  "compatibilityLevel": "${java}",
+  "client": ["CreativeTabsAccessor", "HeldKeyMixin", "ModifierKeyMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

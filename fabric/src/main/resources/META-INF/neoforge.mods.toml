@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MPL-2.0"
+issueTrackerURL = "https://github.com/Aplite36/tactile/issues"
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+authors = "Aplite36"
+logoFile = "assets/tactile/icon.png"
+displayURL = "https://github.com/Aplite36/tactile"
+description = "Full support for the 2026 Steam Controller: sticks, trackpads, back buttons, grip sense and haptics."
+
+[[mixins]]
+config = "tactile.mixins.json"
+
+[[mixins]]
+config = "tactile-neoforge.mixins.json"
+
+[[dependencies.${id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neoforge}"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft}]"
+ordering = "NONE"
+side = "CLIENT"

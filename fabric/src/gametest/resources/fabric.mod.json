@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "tactile-gametest",
+  "version": "1.0.0",
+  "name": "Tactile in-game tests",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.aplite36.tactile.fabric.test.TestModKeys"${old_runner}],
+    "fabric-client-gametest": ["io.github.aplite36.tactile.fabric.test.ControlsGameTest", "io.github.aplite36.tactile.fabric.test.InventoryGameTest", "io.github.aplite36.tactile.fabric.test.MenusGameTest", "io.github.aplite36.tactile.fabric.test.ReviewGameTest", "io.github.aplite36.tactile.fabric.test.SettingsGameTest", "io.github.aplite36.tactile.fabric.test.StoreShotsGameTest", "io.github.aplite36.tactile.fabric.test.ComplaintsGameTest", "io.github.aplite36.tactile.fabric.test.PlayerGameTest", "io.github.aplite36.tactile.fabric.test.SettingsFilesGameTest", "io.github.aplite36.tactile.fabric.test.ServerGameTest", "io.github.aplite36.tactile.fabric.test.CompatGameTest", "io.github.aplite36.tactile.fabric.test.LooksGameTest", "io.github.aplite36.tactile.fabric.test.StressGameTest", "io.github.aplite36.tactile.fabric.test.SettingsLooksGameTest", "io.github.aplite36.tactile.fabric.test.ScreensGameTest", "io.github.aplite36.tactile.fabric.test.DeviceGameTest", "io.github.aplite36.tactile.fabric.test.KeyboardGameTest"${neoforge_tests}]
+  },
+  "mixins": [${old_mixins}],
+  "depends": {
+    "tactile": "*"${test_api}
+  }
+}

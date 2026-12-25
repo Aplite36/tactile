@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Gradle / Java
+.gradle/
+build/
+out/
+run/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.kotlin/
+hs_err_*.log
+# JDK the dev script downloads on the Mac
+.jdk/

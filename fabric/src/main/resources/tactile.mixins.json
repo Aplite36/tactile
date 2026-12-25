@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "io.github.aplite36.tactile.fabric.mixin",
+  "compatibilityLevel": "${java}",
+  "client": ["KeyboardInputMixin", "LocalPlayerMixin", "KeyMappingAccessor", "MouseHandlerMixin", "OptionsSubScreenAccessor", "SoundManagerMixin", "AbstractSoundInstanceAccessor", "KeyboardHandlerMixin", "ChatLiftMixin", "ChatScreenLiftMixin", "ChatScreenAccessor", "CommandBlockScreenAccessor", "AbstractContainerScreenAccessor", "CommandSuggestionsAccessor", "AdvancementsScreenAccessor", "DismountMessageMixin", "KeybindNameMixin", "TutorialToastMixin", "LivingEntityMixin", "KeyboardHandlerAccessor", "MouseHandlerAccessor", "TabNavigationBarAccessor", "RecipeButtonMixin", "MultiLineEditBoxAccessor", "SpectatorGuiAccessor", "CoverScreenMixin", "CoveredScreenMixin", "AbstractSliderButtonAccessor"${version_mixins}],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
