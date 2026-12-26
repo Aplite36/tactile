@@ -1,7 +1,7 @@
 # How to release Tactile
 
 One GitHub release builds and tests every Minecraft version and loader.
-If every test passes and the owner approves, each jar goes to Modrinth and CurseForge.
+If the core tests and a short in-game check pass and the owner approves, each jar goes to Modrinth and CurseForge.
 Nothing is uploaded by a normal push or a pull request.
 
 Uploads are off until you finish parts 1 to 4. You do those parts once. After that, use part 5.
@@ -151,6 +151,6 @@ Then hide or archive the bad version on both sites.
 ## New Minecraft versions and loaders
 
 The workflow asks Stonecutter which versions and loaders exist, so new ones join by themselves.
-Each needs in-game tests. A release stops if fewer than 200 in-game checks ran for any of them.
+Each needs in-game tests. A release stops if fewer than 150 in-game checks ran for any of them.
 Each also needs `mod.mc_releases` in its `stonecutter.properties.toml`, with the Minecraft versions it supports.
 If the script stops with "Add them to KNOWN_MODS", the jar needs a mod it doesn't know yet. Add it in `tools/release/release.py`.

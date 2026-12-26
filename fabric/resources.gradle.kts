@@ -58,6 +58,12 @@ tasks.named<ProcessResources>("processGametestResources") {
     )
     inputs.properties(props)
     filesMatching(listOf("fabric.mod.json", "*.mixins.json")) { expand(props) }
+    // -Pquick plays only the basics: enough to show that a finished version works.
+    val quick = providers.gradleProperty("quick").isPresent
+    inputs.property("quick", quick)
+    if (quick) filesMatching("fabric.mod.json") {
+        filter { it.replace(Regex(", \"[\\w.]+\\.test\\.(?!Inventory|Settings(?!Files|Looks))\\w+GameTest\""), "") }
+    }
     if (!mixins) exclude("tactile-gametest.mixins.json")
     if (!neoforge) exclude("META-INF/neoforge.mods.toml")
 }

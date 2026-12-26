@@ -180,6 +180,8 @@ public final class ServerGameTest implements FabricClientGameTest {
         check(on(JoinMultiplayerScreen.class), "Done saves the server");
         for (int i = 0; i < 10 && !selected().equals("OnlineServerEntry"); i++) tap(Button.DPAD_UP);
         tap(Button.DPAD_UP);
+        // A LAN world that turns up just then rebuilds the list: go up again.
+        for (int i = 0; i < 5 && !selected().equals("OnlineServerEntry"); i++) tap(Button.DPAD_UP);
         check(selected().equals("OnlineServerEntry"), "D-pad up on the first server keeps it selected (" + selected() + ")");
         tap(Button.A);
         ctx.waitFor(mc -> mc.player != null && mc.gui.screen() == null, 1200);

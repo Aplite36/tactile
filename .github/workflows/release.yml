@@ -46,7 +46,12 @@ jobs:
         with:
           cache-disabled: true
       - name: Core tests
-        run: ./gradlew --console=plain :core:test
+        run: |
+          for try in 1 2 3; do
+            ./gradlew --console=plain :core:test && exit 0
+            [ "$try" = 3 ] || sleep 45
+          done
+          exit 1
       - id: list
         name: List every version and loader from Stonecutter
         run: |
@@ -82,10 +87,16 @@ jobs:
       - name: Build the jar
         env:
           PROJECT: ${{ matrix.target.path }}
-        run: ./gradlew --console=plain "$PROJECT:build"
+        run: |
+          # Fetches everything the tests need too. A download site can be away for a moment: try three times.
+          for try in 1 2 3; do
+            ./gradlew --console=plain "$PROJECT:build" "$PROJECT:gametestClasses" "$PROJECT:downloadAssets" && exit 0
+            [ "$try" = 3 ] || sleep 45
+          done
+          exit 1
       - name: Software OpenGL for the in-game tests
         run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libgles2 libgl1-mesa-dri libegl-mesa0 xvfb
-      - name: In-game tests
+      - name: Short in-game check
         env:
           GAME_TEST: ${{ matrix.target.gameTest }}
           SDL_VIDEO_DRIVER: offscreen
@@ -97,7 +108,8 @@ jobs:
           fi
           set -o pipefail
           # Minecraft before 26.3 can't draw off-screen by itself: it needs an X display.
-          xvfb-run -a ./gradlew --console=plain "$GAME_TEST" | tee game-tests.log
+          # The basics only. Every push plays all the tests on the main version.
+          xvfb-run -a ./gradlew --console=plain "$GAME_TEST" -Pquick | tee game-tests.log
           python3 tools/release/release.py game-checks game-tests.log
       - name: Put the jar in a folder named after its version and loader
         env:

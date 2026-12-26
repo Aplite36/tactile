@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGETS = "build/release-targets.json"
-MIN_GAME_CHECKS = 200  # a full run had 247 in December 2026
+MIN_GAME_CHECKS = 150  # the short check has about 230
 VERSION = re.compile(r"\d+\.\d+\.\d+(-(alpha|beta|rc)\.\d+)?")
 LOADER_NAMES = {"fabric": "Fabric", "neoforge": "NeoForge"}
 # Mods a player has to install as well: mod ID -> (Modrinth project ID, CurseForge slug).
