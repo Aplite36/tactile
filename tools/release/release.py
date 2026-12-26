@@ -163,7 +163,7 @@ def stage(root, jars, out, tag=None):
             if other != t["path"]:
                 raise ReleaseError(f"{other} and {t['path']} both say they're for Minecraft {v} on {loader}")
         base = t["node"].split("-")[0]
-        name = f"{info['id']}-{loader}-{version}+{base}.jar"
+        name = f"{info['name'].lower().replace(' ', '-')}-{loader}-{version}+{base}.jar"
         shutil.copyfile(found[0], out / name)
         data = (out / name).read_bytes()
         channel = "alpha" if "-alpha" in version else "beta" if "-" in version else "release"

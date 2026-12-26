@@ -28,15 +28,15 @@ MODRINTH_KEY, CURSEFORGE_KEY = "mrp_secret_one", "cf-secret-two"
 
 
 def fabric_jar(needs=("fabric-api",), version="1.2.0", environment="client"):
-    meta = {"id": "tactile", "name": "Tactile", "version": version, "environment": environment,
+    meta = {"id": "tactile_controller", "name": "Tactile", "version": version, "environment": environment,
             "depends": {"minecraft": "~26.4", "java": ">=25", "fabricloader": ">=0.20", **{n: "*" for n in needs}}}
     return {"fabric.mod.json": json.dumps(meta)}
 
 
 def neoforge_jar():
-    return {"META-INF/neoforge.mods.toml": '[[mods]]\nmodId = "tactile"\ndisplayName = "Tactile"\nversion = "1.2.0"\n'
-                                           '[[dependencies.tactile]]\nmodId = "neoforge"\ntype = "required"\n'
-                                           '[[dependencies.tactile]]\nmodId = "minecraft"\ntype = "required"\n'}
+    return {"META-INF/neoforge.mods.toml": '[[mods]]\nmodId = "tactile_controller"\ndisplayName = "Tactile"\nversion = "1.2.0"\n'
+                                           '[[dependencies.tactile_controller]]\nmodId = "neoforge"\ntype = "required"\n'
+                                           '[[dependencies.tactile_controller]]\nmodId = "minecraft"\ntype = "required"\n'}
 
 
 class Repo(unittest.TestCase):
