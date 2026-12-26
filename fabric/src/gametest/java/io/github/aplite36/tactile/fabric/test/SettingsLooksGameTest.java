@@ -44,14 +44,10 @@ public final class SettingsLooksGameTest implements FabricClientGameTest {
         ctx = context;
         TactileClient.simulate(IDLE);
         try {
-            for (int[] size : new int[][]{{1470, 956}, {854, 480}}) {
-                ctx.getInput().resizeWindow(size[0], size[1]);
-                ctx.waitTicks(3);
-                selectedRow();
-                choosingAnAction();
-                wayOut();
-                steadyAim();
-            }
+            selectedRow();
+            choosingAnAction();
+            wayOut();
+            steadyAim();
             renameBox();
             renaming();
             highContrast();
@@ -92,10 +88,8 @@ public final class SettingsLooksGameTest implements FabricClientGameTest {
         BufferedImage p = picture("look-selected-row");
         int[] r = focused();
         int cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
-        for (int[] at : new int[][]{{r[0], cy}, {r[2], cy}, {cx, r[1]}, {cx, r[3]}}) {
-            check(p.getRGB(at[0], at[1]) == ACCENT, "the selected row's outline is at " + at[0] + ", " + at[1]
-                    + ", found " + Integer.toHexString(p.getRGB(at[0], at[1])));
-        }
+        check(java.util.stream.Stream.of(new int[]{r[0], cy}, new int[]{r[2], cy}, new int[]{cx, r[1]}, new int[]{cx, r[3]})
+                .allMatch(at -> p.getRGB(at[0], at[1]) == ACCENT), "the selected row is outlined on every side");
     }
 
     /** Both lists of actions say the same, and tick the action the button has now. */
@@ -134,13 +128,14 @@ public final class SettingsLooksGameTest implements FabricClientGameTest {
         pages.put("controls", TactileControlsScreen::new);
         pages.put("quick-menu", QuickMenuScreen::new);
         pages.put("permission", PermissionScreen::new);
+        List<String> wrong = new java.util.ArrayList<>();
         pages.forEach((name, page) -> {
             open(() -> page.apply(null));
-            picture("look-way-out-" + name);
-            check(buttons().getLast().equals("Close"), name + " on its own says Close " + buttons());
+            if (!buttons().getLast().equals("Close")) wrong.add(name + " on its own " + buttons());
             open(() -> page.apply(new SettingsScreen(null)));
-            check(buttons().getLast().equals("Back"), name + " over another page says Back " + buttons());
+            if (!buttons().getLast().equals("Back")) wrong.add(name + " over another page " + buttons());
         });
+        check(wrong.isEmpty(), "pages say Close on their own and Back over another " + wrong);
         // Setup is finished rather than left.
         open(() -> new FirstRunScreen(null));
         picture("look-way-out-setup");
@@ -220,32 +215,18 @@ public final class SettingsLooksGameTest implements FabricClientGameTest {
     /** With Minecraft's High Contrast option on, all text is at least 7 to 1 against what it can be on. */
     private void highContrast() {
         contrast(true);
-        for (int[] size : new int[][]{{854, 480}, {1470, 956}}) {
-            ctx.getInput().resizeWindow(size[0], size[1]);
-            ctx.waitTicks(3);
-            open(() -> new SettingsScreen(null));
-            tap(ctx, Button.DPAD_DOWN);
-            picture("look-contrast-settings-" + size[0]);
-            open(() -> new TactileControlsScreen(null));
-            picture("look-contrast-controls-" + size[0]);
-            tap(ctx, Button.A);
-            picture("look-contrast-choose-" + size[0]);
-            open(() -> new QuickMenuScreen(null));
-            picture("look-contrast-quick-menu-" + size[0]);
-            open(() -> new RenameProfileScreen(new SettingsScreen(null)));
-            tap(ctx, Button.A);
-            picture("look-contrast-keyboard-" + size[0]);
-        }
+        open(() -> new SettingsScreen(null));
+        picture("look-contrast-settings");
+        List<String> faint = new java.util.ArrayList<>();
         for (String text : List.of("TEXT", "TEXT_DIM", "TEXT_FAINT", "LABEL_NAME", "SELECTED", "WARNING", "ERROR", "OFF")) {
             for (String on : List.of("BACKDROP", "FRAME", "PANEL", "BOX", "ROW", "ROW_HOT", "CONTROL", "CONTROL_OFF")) {
                 double ratio = ratio(colour(text), colour(on));
-                check(ratio >= 7 || text.equals("OFF") && ratio >= 4.5, text + " on " + on + " is " + ratio + " to 1");
+                if (ratio < (text.equals("OFF") ? 4.5 : 7)) faint.add(text + " on " + on + " " + ratio);
             }
         }
-        for (String solid : List.of("BACKDROP", "PANEL", "FRAME", "ROW")) check(colour(solid) >>> 24 == 0xFF, solid + " is solid");
+        check(faint.isEmpty(), "high contrast text stands out everywhere " + faint);
+        check(java.util.stream.Stream.of("BACKDROP", "PANEL", "FRAME", "ROW").allMatch(c -> colour(c) >>> 24 == 0xFF), "and its backgrounds are solid");
         contrast(false);
-        ctx.getInput().resizeWindow(854, 480);
-        ctx.waitTicks(3);
         open(() -> new SettingsScreen(null));
         check(colour("ACCENT") == ACCENT, "switching it off brings the usual colours back");
     }

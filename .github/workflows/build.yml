@@ -1,7 +1,8 @@
 # Tests a change. It never publishes anything: that is release.yml's job.
 #
 # To save build minutes it skips changes that only touch documents, stops when a newer
-# push arrives, and plays the in-game tests on one Minecraft version. A release plays them on all.
+# push arrives, and plays a short in-game check on one Minecraft version. A release plays it on all.
+# "Run workflow" on GitHub plays every in-game test instead: do that before a new version or after a big change.
 name: build
 
 on:
@@ -16,6 +17,7 @@ on:
       - "**.md"
       - "docs/**"
       - LICENSE
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -50,12 +52,13 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libgles2 libgl1-mesa-dri libegl-mesa0
       - name: In-game tests on the main version (a real world, driven by a simulated controller)
         env:
+          QUICK: ${{ github.event_name != 'workflow_dispatch' && '-Pquick' || '' }}
           SDL_VIDEO_DRIVER: offscreen
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           main=$(sed -nE 's/^ *vcsVersion = "([^"]+)".*/\1/p' settings.gradle.kts | head -1)
           set -o pipefail
-          ./gradlew --console=plain ":fabric:$main:runClientGameTest" | tee game-tests.log
+          ./gradlew --console=plain ":fabric:$main:runClientGameTest" $QUICK | tee game-tests.log
           python3 tools/release/release.py game-checks game-tests.log
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

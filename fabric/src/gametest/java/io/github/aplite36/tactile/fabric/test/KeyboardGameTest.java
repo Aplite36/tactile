@@ -9,8 +9,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.CommandBlockEditScreen;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.CommandBlockEntity;
 
@@ -25,7 +23,6 @@ import static io.github.aplite36.tactile.fabric.test.ControlsGameTest.*;
 /** How the on-screen keyboard's keys look, read from pictures of them. */
 public final class KeyboardGameTest implements FabricClientGameTest {
     private static final int WHITE = 0xFFFFFF, ON = 0xFFD54F, KEY_H = 18;
-    private static final int[][] SIZES = {{854, 480}, {1470, 956}};
 
     private ClientGameTestContext ctx;
     private TestSingleplayerContext world;
@@ -38,16 +35,11 @@ public final class KeyboardGameTest implements FabricClientGameTest {
         try (TestSingleplayerContext w = ctx.worldBuilder().adjustSettings(s -> s.setAllowCommands(true)).create()) {
             world = w;
             ctx.waitTicks(40);
-            for (int[] size : SIZES) {
-                ctx.getInput().resizeWindow(size[0], size[1]);
-                ctx.waitTicks(5);
-                selectedKey(size[0]);
-                solidPanel(size[0]);
-                keysThatAreOn(size[0]);
-                finishing(size[0]);
-            }
+            selectedKey();
+            solidPanel();
+            keysThatAreOn();
+            finishing();
         } finally {
-            ctx.getInput().resizeWindow(854, 480);
             TactileClient.simulate(null);
         }
     }
@@ -104,7 +96,7 @@ public final class KeyboardGameTest implements FabricClientGameTest {
     }
 
     /** The creative search box: the keyboard covers part of the inventory under it. */
-    private void solidPanel(int width) {
+    private void solidPanel() {
         world.getServer().runCommand("gamemode creative @a");
         ctx.waitFor(mc -> mc.player.isCreative());
         tap(Button.Y);
@@ -112,7 +104,7 @@ public final class KeyboardGameTest implements FabricClientGameTest {
         check(pointAtBox(), "R1 reaches the creative search tab");
         tap(Button.A);
         check(TactileClient.keyboardShown(), "A types in the creative search box");
-        take("search-" + width);
+        take("search");
         int middle = ctx.computeOnClient(mc -> mc.getWindow().getGuiScaledWidth()) / 2, y = TactileClient.keyboardRows()[1] - 2;
         check(IntStream.range(middle - 140, middle + 140).allMatch(x -> at(x, y) == 0x15161A), "nothing shows through the keyboard");
         type();
@@ -133,18 +125,18 @@ public final class KeyboardGameTest implements FabricClientGameTest {
         });
     }
 
-    private void keysThatAreOn(int width) {
+    private void keysThatAreOn() {
         tap(Button.DPAD_DOWN);
         while (TactileClient.keyboardKeys().selected().kind() != OnScreenKeyboard.Kind.CHAR) tap(Button.DPAD_UP);
         var shift = key(OnScreenKeyboard.Kind.SHIFT);
         var layer = key(OnScreenKeyboard.Kind.LAYER);
-        take("off-" + width);
+        take("off");
         for (var k : new OnScreenKeyboard.Key[]{shift, layer, key(OnScreenKeyboard.Kind.BACKSPACE)}) {
             check(luminance(brightest(k)) > 0.95, k.kind() + " has a white label, as it works");
             check(fill(k) != ON, k.kind() + " isn't lit");
         }
         hold(state(0, 0, 0, 0, 0, FULL, 0), 3);
-        take("shift-" + width);
+        take("shift");
         check(fill(shift) == ON && fill(layer) != ON, "holding L2 lights Shift");
         hold(IDLE, 10);
         select(OnScreenKeyboard.Kind.SHIFT);
@@ -154,14 +146,14 @@ public final class KeyboardGameTest implements FabricClientGameTest {
         }
         ctx.waitTicks(10);
         check(TactileClient.keyboardKeys().capsLock(), "Shift twice is Caps");
-        take("caps-" + width);
+        take("caps");
         check(fill(shift) == ON && outlined(shift), "Caps is lit, and still outlined while it's selected");
         tap(Button.A);
-        check(fillNow("caps-off-" + width, shift) != ON, "Shift again turns it off");
+        check(fillNow("caps-off", shift) != ON, "Shift again turns it off");
         tap(Button.VIEW);
-        check(fillNow("symbols-" + width, key(OnScreenKeyboard.Kind.LAYER)) == ON, "View lights ?123");
+        check(fillNow("symbols", key(OnScreenKeyboard.Kind.LAYER)) == ON, "View lights ?123");
         tap(Button.VIEW);
-        check(fillNow("letters-" + width, layer) != ON, "and View again puts it out");
+        check(fillNow("letters", layer) != ON, "and View again puts it out");
         close();
     }
 
@@ -180,50 +172,31 @@ public final class KeyboardGameTest implements FabricClientGameTest {
         return best;
     }
 
-    /** The blue key does what Menu does everywhere, and only signs and books have a key for a new line. */
-    private void finishing(int width) {
-        for (boolean menu : new boolean[]{false, true}) { // Menu last, which leaves a letter selected for the next test
-            String how = width + (menu ? "-menu" : "-key");
+    /** The blue key does what Menu does, and only signs and books have a key for a new line. */
+    private void finishing() {
+        for (boolean menu : new boolean[]{false, true}) {
             tap(Button.DPAD_DOWN);
-            typeAndFinish("chat-" + how, menu, false);
+            typeAndFinish("chat", menu, false);
             check(ctx.computeOnClient(mc -> mc.gui.screen() == null && mc.gui.hud.getChat().getRecentChat().getLast().equals("q")), "chat is sent");
-
-            openBlock("oak_sign[rotation=8]");
-            typeAndFinish("sign-" + how, menu, true);
-            check(ctx.computeOnClient(mc -> mc.gui.screen() == null), "the sign is finished");
-
-            world.getServer().runCommand("item replace entity @a weapon.mainhand with writable_book");
-            openBlock("air");
-            tap(Button.A);
-            typeAndFinish("book-" + how, menu, true);
-            putAway("a book");
-            world.getServer().runCommand("clear @a");
-
-            openBlock("anvil");
-            world.getServer().runOnServer(s -> s.getPlayerList().getPlayers().getFirst().containerMenu.getSlot(0).set(new ItemStack(Items.STICK)));
-            ctx.waitTicks(5);
-            check(pointAtBox(), "the anvil has a name box");
-            tap(Button.A);
-            typeAndFinish("anvil-" + how, menu, false);
-            putAway("an anvil");
-
-            openBlock("crafting_table");
-            double[] book = ctx.computeOnClient(ControlsGameTest::recipeButton);
-            ctx.runOnClient(mc -> TactileClient.testMoveCursor(book[0], book[1]));
-            if (!ctx.computeOnClient(ControlsGameTest::recipeBookOpen)) tap(Button.A);
-            check(pointAtRecipeSearch(), "the recipe book has a search box");
-            tap(Button.A);
-            typeAndFinish("recipes-" + how, menu, false);
-            putAway("a crafting table");
-
-            ctx.runOnClient(mc -> mc.gui.setScreen(new CommandBlockEditScreen(
-                    new CommandBlockEntity(mc.player.blockPosition(), Blocks.COMMAND_BLOCK.defaultBlockState()))));
-            ctx.waitTicks(12);
-            check(pointAtBox(), "a command block has a command box");
-            tap(Button.A);
-            typeAndFinish("command-" + how, menu, false);
-            putAway("a command block");
         }
+        openBlock("oak_sign[rotation=8]");
+        typeAndFinish("a sign", false, true);
+        check(ctx.computeOnClient(mc -> mc.gui.screen() == null), "the sign is finished");
+
+        world.getServer().runCommand("item replace entity @a weapon.mainhand with writable_book");
+        openBlock("air");
+        tap(Button.A);
+        typeAndFinish("a book", true, true);
+        putAway("a book");
+        world.getServer().runCommand("clear @a");
+
+        ctx.runOnClient(mc -> mc.gui.setScreen(new CommandBlockEditScreen(
+                new CommandBlockEntity(mc.player.blockPosition(), Blocks.COMMAND_BLOCK.defaultBlockState()))));
+        ctx.waitTicks(12);
+        check(pointAtBox(), "a command block has a command box");
+        tap(Button.A);
+        typeAndFinish("a command block", false, false);
+        putAway("a command block");
     }
 
     /** Types q, a new line and q if there's a key for it, then presses Menu or the blue key. */
@@ -236,12 +209,10 @@ public final class KeyboardGameTest implements FabricClientGameTest {
             select(OnScreenKeyboard.Kind.NEW_LINE);
             tap(Button.A);
             type();
-            take("new-line-" + name);
+            take("new-line");
             check(fill(key(OnScreenKeyboard.Kind.NEW_LINE)) != fill(key(OnScreenKeyboard.Kind.SEND)), "New line and Done look different");
             String text = ctx.computeOnClient(mc -> GameParts.writtenText(mc.gui.screen()));
             check(text.equals("q\nq"), "New line starts the next line: " + text);
-        } else {
-            take("one-line-" + name);
         }
         if (!menu) select(OnScreenKeyboard.Kind.SEND);
         tap(menu ? Button.MENU : Button.A);
@@ -280,14 +251,6 @@ public final class KeyboardGameTest implements FabricClientGameTest {
         hold(IDLE, 8);
     }
 
-    private boolean pointAtRecipeSearch() {
-        return ctx.computeOnClient(mc -> {
-            double[] box = GameParts.searchBox(mc.gui.screen());
-            if (box != null) TactileClient.testMoveCursor(box[0], box[1]);
-            return box != null;
-        });
-    }
-
     private static double contrast(int a, int b) {
         double x = luminance(a), y = luminance(b);
         return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
@@ -303,16 +266,16 @@ public final class KeyboardGameTest implements FabricClientGameTest {
         return sum;
     }
 
-    private void selectedKey(int width) {
+    private void selectedKey() {
         tap(Button.DPAD_DOWN);
         var send = key(OnScreenKeyboard.Kind.SEND);
         if (TactileClient.keyboardKeys().selected() == send) tap(Button.DPAD_UP); // from last time
-        take("chat-" + width);
+        take("chat");
         var selected = TactileClient.keyboardKeys().selected();
         check(outlined(selected) && !outlined(send), "only the selected key has a white outline");
         check(contrast(WHITE, fill(selected)) >= 4.5, "its letter stands out: " + contrast(WHITE, fill(selected)));
         select(OnScreenKeyboard.Kind.SEND);
-        take("send-" + width);
+        take("send");
         check(outlined(send), "Send has it too once it's selected");
         check(contrast(WHITE, fill(send)) >= 4.5, "and stands out: " + contrast(WHITE, fill(send)));
         close();

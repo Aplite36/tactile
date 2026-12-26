@@ -85,7 +85,7 @@ To switch uploads off again, change `PUBLISH_ENABLED` to `false`.
    If another loader has its own `stonecutter.properties.toml`, change it there too.
 3. Add a `## 0.2.0` section at the top of `CHANGELOG.md`. Both sites show these notes to players.
 4. Run `python3 tools/release/release.py check`. It says if a number doesn't match.
-5. Push to `main`.
+5. Push to `main`. Then, on GitHub, open Actions, build, "Run workflow". It plays every in-game test on the main version.
 6. Do a dry run. On GitHub, open Actions, Release, "Run workflow". It uploads nothing.
 7. Open the finished run. Read the summary: the file names, Minecraft versions, loaders and notes.
 8. Open Releases, "Draft a new release". Create the tag `v0.2.0` on `main` and publish the release.

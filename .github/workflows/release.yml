@@ -108,7 +108,7 @@ jobs:
           fi
           set -o pipefail
           # Minecraft before 26.3 can't draw off-screen by itself: it needs an X display.
-          # The basics only. Every push plays all the tests on the main version.
+          # The basics only. Run the build workflow by hand first to play every test.
           xvfb-run -a ./gradlew --console=plain "$GAME_TEST" -Pquick | tee game-tests.log
           python3 tools/release/release.py game-checks game-tests.log
       - name: Put the jar in a folder named after its version and loader
